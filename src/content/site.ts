@@ -1,0 +1,404 @@
+/**
+ * All page copy and data that is not a design piece.
+ *
+ * Edit this file to change what the page says. Nothing here is hard-coded into a
+ * component, so a new service, job, brand or hook is a few lines, not a code change.
+ * Designs live in `designs.ts`.
+ */
+
+export const contact = {
+  name: 'Beshoy Shalaby',
+  title: 'Senior Content Creator',
+  where: 'Cairo, Egypt',
+  whatsapp: 'https://wa.me/201200820906',
+  whatsappLabel: '+20 120 082 0906',
+  linkedin: 'https://www.linkedin.com/in/beshoy-shalaby-b1487b349/',
+  email: 'beshoyemad901@gmail.com',
+};
+
+export const meta = {
+  siteTitle: 'Beshoy Shalaby — Senior Content Creator | Egypt & KSA',
+  description:
+    'Content strategy, copy, calendars and reels for brands in Egypt and Saudi Arabia. 25+ brands, in Arabic and English.',
+};
+
+export const positioning =
+  'Most content problems are not design problems. I fix the message first, then the calendar, the copy and the visuals have somewhere to stand.';
+
+/** Hero stats. `value` is the number the counter runs to. */
+export const stats = [
+  { value: 25, suffix: '+', label: 'Brands worked with' },
+  { value: 3.5, suffix: 'yrs', label: 'In content marketing', decimals: 1 },
+  { value: 2, suffix: '', label: 'Markets, Egypt and Saudi Arabia' },
+];
+
+export const cycleWords = ['Strategy', 'Copy', 'Calendars', 'Reels', 'Campaigns'];
+
+export const facts = [
+  { label: 'Based in', value: 'Cairo, Egypt' },
+  { label: 'Markets', value: 'Egypt, Saudi Arabia, and US market work' },
+  { label: 'Experience', value: '3.5 years in content marketing' },
+  { label: 'Brands worked with', value: '25+' },
+  { label: 'Works in', value: 'Arabic and English' },
+];
+
+export const aboutParagraphs = [
+  'I write social posts, captions and video scripts. I plan the content that holds them together, and I produce the ads and the media around it.',
+  'The work starts before the design. If the brand has not decided what it is saying, every post starts from zero: new angle, new voice, new argument. I settle the voice and the order things get said in. Then the design has something to carry.',
+];
+
+export type MethodStep = {
+  step: string;
+  title: string;
+  body: string;
+  note: string;
+  /** Which of the four little visuals the card draws. */
+  visual: 'brief' | 'voice' | 'calendar' | 'post';
+};
+
+export const method: MethodStep[] = [
+  {
+    step: 'Brief',
+    title: 'A messy brief lands',
+    body: 'What is this for? Who is it talking to, and what should they believe after seeing it? Most briefs arrive half written. The first job is the missing half.',
+    note: 'Untangle the ask',
+    visual: 'brief',
+  },
+  {
+    step: 'Voice',
+    title: 'One voice, written down',
+    body: 'The lines that sound like the brand, and the ones that do not. Once it is on paper, five people can write and still sound like one brand.',
+    note: 'Say it once, properly',
+    visual: 'voice',
+  },
+  {
+    step: 'Calendar',
+    title: 'The order it ships in',
+    body: 'What goes out this week, what waits, what repeats. A calendar is an argument about sequence, not a grid of empty boxes.',
+    note: 'Decide the sequence',
+    visual: 'calendar',
+  },
+  {
+    step: 'Post',
+    title: 'The finished thing',
+    body: 'Hook, caption, design, cut. Everything above exists so this one post does not have to guess what it is.',
+    note: 'Ship the post',
+    visual: 'post',
+  },
+];
+
+export const services = [
+  {
+    name: 'Content strategy and planning',
+    detail: 'The plan behind the posts: who they are for, what they say, and in what order.',
+    sample: '/work/stage-saddle.jpg',
+  },
+  {
+    name: 'Social media content',
+    detail: 'Posts, captions and the calendar that keeps an account moving.',
+    sample: '/work/western-20.jpg',
+  },
+  {
+    name: 'Storytelling for brands',
+    detail: 'Finding the story a brand can tell again and again, without repeating itself.',
+    sample: '/work/wall-decode.jpg',
+  },
+  {
+    name: 'Copywriting',
+    detail: 'Words that sound like the brand, in Arabic or English, not like a template.',
+    sample: '/work/wall-acting-1.jpg',
+  },
+  {
+    name: 'Ad and media production',
+    detail: 'Ads and media content, from the idea to the final cut.',
+    sample: '/work/stage-cimilre.jpg',
+  },
+  {
+    name: 'Community management and trend spotting',
+    detail: 'Replies, conversations, and the trends worth joining, and the ones to leave.',
+    sample: '/work/stage-yummy.jpg',
+  },
+];
+
+export type CaseStudy = {
+  id: string;
+  brand: string;
+  kind: string;
+  line: string;
+  challenge: string;
+  did: string[];
+  delivered: string[];
+  images: { src: string; alt: string }[];
+};
+
+export const cases: CaseStudy[] = [
+  {
+    id: 'western',
+    brand: 'Western Transport',
+    kind: 'Campaign design and copy',
+    line: 'A truck fleet selling to contractors who only care about what turns up on site.',
+    challenge:
+      'A fleet company with six services and no single voice. Contractors do not read brand stories, they compare capacity, speed and price.',
+    did: [
+      'Built the campaign around numbers a contractor can check: fleet size, response time, what the truck carries.',
+      'Wrote and designed each post around one service, one proof, one action.',
+      'Kept the ordering app in the same visual language as the fleet work, so the app reads as part of the company.',
+    ],
+    delivered: ['Six campaign posts', 'One app-ordering post', 'One customer-proof post'],
+    images: [
+      { src: '/work/western-20.jpg', alt: 'Poster with a giant number 20 over a dump truck at a building site' },
+      { src: '/work/western-container.jpg', alt: 'Poster with a phone showing a container-ordering page beside a building site' },
+    ],
+  },
+  {
+    id: 'saddle',
+    brand: 'SADDLE',
+    kind: 'Creative direction',
+    line: 'A specialty coffee brand that lives on two things: horses and coffee.',
+    challenge:
+      'The brand story was strong and the product was getting buried under it. The work had to hold both without letting the horse eat the coffee.',
+    did: [
+      'Directed one reel and a set of stills where the horse and the cup share the frame instead of competing.',
+      'Wrote the brand line that both halves could sit under.',
+      'Cut the set down to the frames that show the product first and the world second.',
+    ],
+    delivered: ['One reel', 'A set of five stills'],
+    images: [
+      { src: '/work/saddle-horse-eye.jpg', alt: 'A horse eye with a cup of coffee reflected in it' },
+      { src: '/work/saddle-cup.jpg', alt: 'A coffee cup on navy cloth with dates on a plate beside it' },
+    ],
+  },
+  {
+    id: 'celune',
+    brand: 'Cèlune',
+    kind: 'Brand and social strategy',
+    line: 'A womenswear label that needed a voice before it needed posts.',
+    challenge:
+      'A new label with a product line and no language. Every post was starting from nothing, so nothing added up.',
+    did: [
+      'Wrote the brand strategy: who it dresses, what it promises, how it sounds.',
+      'Built the social strategy and the content calendar from that strategy, not around it.',
+      'Produced AI model visuals for the e-store in place of a photoshoot.',
+    ],
+    delivered: ['Brand strategy', 'Social strategy', 'Content calendar', 'AI model visuals for the e-store'],
+    images: [],
+  },
+  {
+    id: 'lots',
+    brand: 'LOTS',
+    kind: 'Strategy and campaign',
+    line: 'A loyalty card app that needed people to understand it in one look.',
+    challenge:
+      'A digital stamp card is easy to use and hard to explain. The strategy had to start from who actually collects stamps, not from the product features.',
+    did: [
+      'Built the strategy from buyer personas: who collects, why, and what makes them come back.',
+      'Turned the personas into the campaign message and the sign-up flow.',
+      'Wrote and designed the sign-up post around one action: scan the code.',
+    ],
+    delivered: ['Buyer personas', 'Campaign message', 'Sign-up post'],
+    images: [
+      { src: '/work/stage-lots.jpg', alt: 'Red poster with a phone scanning a QR code on a stand' },
+      { src: '/work/wall-arena.jpg', alt: 'Real estate poster with a chess board and a golden pawn' },
+    ],
+  },
+];
+
+export type Hook = {
+  id: string;
+  lang: 'ar' | 'en';
+  line: string;
+  meta: string;
+  campaign?: string;
+  src?: string;
+  alt?: string;
+  design?: string;
+};
+
+/**
+ * His own lines, exactly as he wrote them on WhatsApp on 12 Dec 2026, typos and
+ * punctuation kept. The sixth is the headline printed on his Celebrate poster.
+ */
+export const hooks: Hook[] = [
+  { id: 'teenager', lang: 'ar', line: 'في بيتنا مراهق !!!!', meta: 'Arabic' },
+  {
+    id: 'nivea',
+    lang: 'ar',
+    line: 'تحدي head line من نيفيا :\nفي عز الليل نيفيا تنورك',
+    meta: 'Arabic',
+    campaign: 'Nivea headline challenge',
+  },
+  { id: 'strategy', lang: 'ar', line: 'إن غابت الاستراتيجي اضرب يا سوق', meta: 'Arabic' },
+  { id: 'car-engine', lang: 'ar', line: '٥ غلطات بتعملهم عشان تدمر موتور عربيتك !!', meta: 'Arabic' },
+  {
+    id: 'horse-coffee',
+    lang: 'ar',
+    line: '"من أصالة الخيل… تُسكب القهوة. 🐎☕',
+    meta: 'Arabic',
+    campaign: 'Coffee campaign',
+    src: '/work/stage-saddle.jpg',
+    alt: 'Saddle coffee poster: a horse eye with a cup of coffee reflected in it',
+    design: 'SADDLE, brand line',
+  },
+  {
+    id: 'decode',
+    lang: 'en',
+    line: 'DECODE THE BRAND',
+    meta: 'English',
+    campaign: 'Celebrate',
+    src: '/work/wall-decode.jpg',
+    alt: 'Dark poster of a man in a suit with a puzzle cube for a head',
+    design: 'Celebrate, brand reveal',
+  },
+  {
+    id: 'forma-atf',
+    lang: 'ar',
+    line: 'نقلتك أنعم\nمع فورمة',
+    meta: 'Arabic',
+    campaign: 'FORMA',
+    src: '/work/d98.jpg',
+    alt: 'FORMA ATF DIII bottle beside a gear stick wearing a gold crown',
+    design: 'FORMA, transmission fluid',
+  },
+];
+
+export const calendarPreview = [
+  { day: 'Sun', slots: ['Carousel', 'Story', ''] },
+  { day: 'Mon', slots: ['Reel', 'Story', 'Post'] },
+  { day: 'Tue', slots: ['', 'Story', 'Post'] },
+  { day: 'Wed', slots: ['Reel', 'Story', ''] },
+  { day: 'Thu', slots: ['Post', 'Story', 'Reel'] },
+  { day: 'Fri', slots: ['', 'Story', ''] },
+  { day: 'Sat', slots: ['Carousel', 'Story', 'Post'] },
+];
+
+export type Video = {
+  id: string;
+  label: string;
+  kind: string;
+  cover: string;
+  driveId: string;
+  clip: string;
+  wide?: boolean;
+};
+
+export const videos: Video[] = [
+  { id: 'reel', label: 'Coffee brand reel', kind: 'Brand reel', cover: '/work/reel-featured.jpg', driveId: '1AZBbC06EIu8rhCFcZz5jFgu0YMVKeWv-', clip: '/media/brand-reel.mp4', wide: true },
+  { id: 'food', label: 'Food reel', kind: 'Food reel', cover: '/work/video-01.jpg', driveId: '1S4LLJZJyCSytbd7kefBV0el0qxoyW_kE', clip: '/media/food-reel.mp4' },
+  { id: 'explainer', label: 'Explainer', kind: 'Explainer', cover: '/work/video-02.jpg', driveId: '1RN3S37iuH6JqPwPRZp0KFkn1ebu6ikxX', clip: '/media/explainer.mp4' },
+  { id: 'product', label: 'Product launch', kind: 'Product launch', cover: '/work/video-03.jpg', driveId: '1tiJ02LC9PON0orKD3t441EZUUn_GNe44', clip: '/media/product-launch.mp4' },
+  { id: 'story', label: 'Brand story', kind: 'Brand story', cover: '/work/video-04.jpg', driveId: '1JR_L77-5CZ9TYwyLoQ_20ZQr-QIArXxR', clip: '/media/brand-story.mp4' },
+  { id: 'street', label: 'Street campaign', kind: 'Street campaign', cover: '/work/video-05.jpg', driveId: '18FpM3jr07KuQsKlfaF2Bpqe1RPp29con', clip: '/media/street-campaign.mp4' },
+  { id: 'menu', label: 'Menu launch', kind: 'Menu launch', cover: '/work/video-06.jpg', driveId: '1uDJRnCyHowqc3LV6CM1W_84BhhfAeSJA', clip: '/media/menu-launch.mp4' },
+  { id: 'mascot', label: 'Mascot spot', kind: 'Mascot spot', cover: '/work/video-07.jpg', driveId: '11o8H9EA5gUO8eZx8UOA7DCVJ2aEc0iAW', clip: '/media/mascot.mp4' },
+  { id: 'retail', label: 'Retail spot', kind: 'Retail spot', cover: '/work/video-08.jpg', driveId: '1KyhuYqBwIRciA0uL8JfSbXE1dgPlNbc5', clip: '/media/retail.mp4' },
+];
+
+export const experience = [
+  { role: 'Content Creator', place: 'Digicraft, Cairo', when: '2026 to now', now: true },
+  { role: 'Content Creator', place: 'Nia_Agency, Giza', when: '2025', now: false },
+  { role: 'Social Media Content Creator', place: 'Irons Agency, Giza', when: '2023 to 2024', now: false },
+];
+
+export const logos: { name: string; src: string }[] = [
+  { name: 'Bendix', src: '/logos/bendix.png' },
+  { name: 'CB Business Completion', src: '/logos/cb.png' },
+  { name: 'FORMA', src: '/logos/forma.png' },
+  { name: 'MOHABA', src: '/logos/mohaba.png' },
+  { name: 'LOTS', src: '/logos/lots.png' },
+  { name: 'Al Manar Group', src: '/logos/al-manar.png' },
+  { name: 'Printroidery', src: '/logos/printroidery.png' },
+  { name: 'Riyada', src: '/logos/riyada.png' },
+  { name: 'SADDLE', src: '/logos/saddle.png' },
+  { name: 'Sukun Spa', src: '/logos/sukun-spa.png' },
+  { name: 'SX', src: '/logos/sx.png' },
+  { name: 'Yummy Diet', src: '/logos/yummy-diet.png' },
+  { name: 'Handasa', src: '/logos/handasa.png' },
+  { name: 'Doaa Diaa', src: '/logos/doaa.png' },
+  { name: 'Lord Alsbtyia', src: '/logos/lord.png' },
+  { name: 'Gear', src: '/logos/gear.png' },
+  { name: 'Celune', src: '/logos/celune.png' },
+];
+
+export type Certification = {
+  name: string;
+  issuer: string;
+  issued: string;
+  expired?: string;
+  url?: string;
+  lang?: 'ar';
+};
+
+/** Exactly as listed in his LinkedIn Licenses & certifications section, in LinkedIn's order. */
+export const certifications: Certification[] = [
+  {
+    name: 'Marketing: Copywriting for Social Media',
+    issuer: 'LinkedIn',
+    issued: 'Nov 2026',
+    url: 'https://www.linkedin.com/learning/certificates/f6153780432ce50651106c387b919a4208150d2f38fc36c0899a12750bf29117/',
+  },
+  {
+    name: 'Editing and Proofreading Made Simple',
+    issuer: 'LinkedIn',
+    issued: 'Nov 2026',
+    url: 'https://www.linkedin.com/learning/certificates/2a54c0f85e675d1e5979f4af5a0de46ae387677aa625a39b72dd7ab0398254e0/',
+  },
+  { name: 'ورشة بناء الشخصيات وكتابة السيناريو', issuer: 'مدرسة هوس للفنون', issued: 'Mar 2022', lang: 'ar' },
+  {
+    name: 'low budget content creation',
+    issuer: 'Yanfaa.com - ينفع.كوم',
+    issued: 'May 2025',
+    url: 'https://cdn.yanfaa.com/certificates/652e0fd6-bdef-4737-9a0d-b20e7ab12ac0.pdf',
+  },
+  {
+    name: 'Comedy writing',
+    issuer: 'Yanfaa.com - ينفع.كوم',
+    issued: 'May 2025',
+    url: 'https://cdn.yanfaa.com/certificates/09e4c172-a73a-46df-93ab-3c5286b3f49c.pdf',
+  },
+  {
+    name: 'التفكير الأبداعي لأعلانات',
+    issuer: 'Yanfaa.com - ينفع.كوم',
+    issued: 'Sep 2025',
+    url: 'https://cdn.yanfaa.com/certificates/f057f138-c1bf-4f91-9139-484c5a00d073.pdf',
+    lang: 'ar',
+  },
+  {
+    name: 'basics copy writig',
+    issuer: 'Yanfaa.com - ينفع.كوم',
+    issued: 'Jun 2024',
+    expired: 'Expired Jun 2024',
+    url: 'https://cdn.yanfaa.com/certificates/f94561e7-26a5-4cc4-87d4-0a3348dc24c7.pdf',
+  },
+  {
+    name: 'Seen Forum',
+    issuer: 'Science Land',
+    issued: 'Oct 2026',
+    url: 'https://certificates.science-land.com/certificates/check/3af5271a-7cc8-4597-8c16-ab2df1c34bae',
+  },
+];
+
+/** The drifting collage behind the hero. */
+export const heroCollage = [
+  '/work/stage-saddle.jpg',
+  '/work/western-20.jpg',
+  '/work/stage-cimilre.jpg',
+  '/work/stage-lots.jpg',
+  '/work/wall-acting-1.jpg',
+  '/work/wall-decode.jpg',
+  '/work/stage-yummy.jpg',
+  '/work/stage-nokhba.jpg',
+];
+
+export const sections = [
+  { id: 'about', num: '02', label: 'About' },
+  { id: 'method', num: '03', label: 'How I think' },
+  { id: 'services', num: '04', label: 'Services' },
+  { id: 'cases', num: '05', label: 'Case studies' },
+  { id: 'writing', num: '06', label: 'Writing samples' },
+  { id: 'work', num: '07', label: 'Visuals' },
+  { id: 'videos', num: '08', label: 'Videos' },
+  { id: 'experience', num: '09', label: 'Experience' },
+  { id: 'brands', num: '10', label: 'Brands' },
+  { id: 'certifications', num: '11', label: 'Certifications' },
+  { id: 'contact', num: '12', label: 'Contact' },
+];

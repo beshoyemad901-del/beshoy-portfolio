@@ -1,0 +1,5 @@
+/* Load order matters: tokens and base first, then the section styles, then the
+   responsive and reduced-motion overrides last so they win. */
+@import './base.css';
+@import './sections.css';
+@import './media.css';
