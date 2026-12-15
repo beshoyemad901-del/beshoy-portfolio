@@ -59,7 +59,7 @@ export const designs: Design[] = [
   { src: 'work/d44.jpg', alt: "Garden terrace seen from above", brand: "Landscape design", goal: "Offer", format: "Post" },
   { src: 'work/d45.jpg', alt: "Hands holding a bowl of salad", brand: "Yummy Diet", goal: "Offer", format: "Post" },
   { src: 'work/d46.jpg', alt: "Two meals with a VS mark", brand: "Yummy Diet", goal: "Offer", format: "Post" },
-  { src: 'work/d47.jpg', alt: "Man in a suit behind a gold keyhole, Our Values on the left and Your Story on the right", brand: "Brand values", goal: "Brand message", format: "Post" },
+  { src: 'work/d47.jpg', alt: "Trucks on a desert road", brand: "Transport", goal: "Fleet campaign", format: "Post" },
   { src: 'work/d48.jpg', alt: "Puzzle pieces with Arabic labels", brand: "Quality consultancy", goal: "Brand message", format: "Post" },
   { src: 'work/d49.jpg', alt: "Building against a sunset skyline", brand: "Real estate", goal: "Launch", format: "Post" },
   { src: 'work/d50.jpg', alt: "Hand taking a slice of pizza", brand: "Pizza restaurant", goal: "Offer", format: "Post" },
