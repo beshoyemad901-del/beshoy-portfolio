@@ -466,96 +466,6 @@
    Videos
    ========================================================================== */
 
-.videos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: clamp(12px, 1.6vw, 20px);
-}
-
-.videos-wide {
-  grid-column: span 2;
-}
-
-.video {
-  display: block;
-  width: 100%;
-  text-align: start;
-}
-
-.video-cover {
-  position: relative;
-  display: block;
-  aspect-ratio: 9 / 14;
-  overflow: hidden;
-  border-radius: 3px;
-  background: var(--navy-soft);
-}
-
-.video.is-wide .video-cover {
-  aspect-ratio: 16 / 10;
-}
-
-.video-cover img,
-.video-preview {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 900ms var(--ease-out), opacity 500ms var(--ease);
-}
-
-.video-cover img {
-  opacity: 0.9;
-}
-
-.video:hover .video-cover img {
-  transform: scale(1.05);
-}
-
-.video-play {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: -24px 0 0 -24px;
-  border-radius: 50%;
-  background: rgba(15, 22, 41, 0.6);
-  border: 1px solid rgba(243, 236, 226, 0.4);
-  color: var(--cream);
-  backdrop-filter: blur(6px);
-  transition: transform 400ms var(--ease), background 400ms var(--ease);
-}
-
-.video:hover .video-play {
-  transform: scale(1.1);
-  background: var(--accent);
-  border-color: transparent;
-}
-
-.video-meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 9px;
-}
-
-.video-title {
-  font-size: 12.5px;
-  font-weight: 500;
-}
-
-.video-kind {
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.45;
-}
-
 .video-shell {
   position: relative;
   z-index: 1;
@@ -933,14 +843,6 @@
     grid-template-columns: 1fr;
   }
 
-  .videos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .videos-wide {
-    grid-column: span 2;
-  }
-
   .masonry {
     column-count: 2;
   }
@@ -978,10 +880,6 @@
     grid-template-columns: 1fr;
   }
 
-  .contact-value {
-    font-size: 13px;
-  }
-
   .hero-name {
     font-size: clamp(46px, 15vw, 84px);
   }
@@ -1005,13 +903,6 @@
     justify-content: space-between;
   }
 
-  .videos {
-    grid-template-columns: 1fr;
-  }
-
-  .videos-wide {
-    grid-column: span 1;
-  }
 }
 
 /* ==========================================================================

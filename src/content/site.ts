@@ -32,7 +32,7 @@ export const stats = [
   { value: 2, suffix: '', label: 'Markets, Egypt and Saudi Arabia' },
 ];
 
-export const cycleWords = ['Strategy', 'Copy', 'Calendars', 'Reels', 'Campaigns'];
+export const cycleWords = ['Strategy', 'Copy', 'Calendars', 'Reels', 'Campaigns', 'Media Production', 'Creative Direction'];
 
 export const facts = [
   { label: 'Based in', value: 'Cairo, Egypt' },
@@ -396,7 +396,7 @@ export const sections = [
   { id: 'cases', num: '05', label: 'Case studies' },
   { id: 'writing', num: '06', label: 'Writing samples' },
   { id: 'work', num: '07', label: 'Visuals' },
-  { id: 'videos', num: '08', label: 'Videos' },
+  { id: 'videos', num: '08', label: 'Reels' },
   { id: 'experience', num: '09', label: 'Experience' },
   { id: 'brands', num: '10', label: 'Brands' },
   { id: 'certifications', num: '11', label: 'Certifications' },

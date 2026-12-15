@@ -31,6 +31,35 @@ export function MailMark({ size = 18 }: { size?: number }) {
   );
 }
 
+export function PhoneMark({ size = 18 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false" className="mark">
+      <path
+        d="M7.2 3.4h2.3c.5 0 .9.3 1 .8l.8 2.8c.1.4 0 .8-.4 1l-1.6 1.1a10.4 10.4 0 0 0 5.6 5.6l1.1-1.6c.2-.3.6-.5 1-.4l2.8.8c.5.1.8.5.8 1v2.3c0 .8-.6 1.5-1.4 1.6-.5.1-1 .1-1.6.1A15.2 15.2 0 0 1 5.4 6.3c0-.5 0-1 .1-1.5.1-.8.8-1.4 1.6-1.4Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function PowerMark({ size = 15 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M12 3.5v7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path
+        d="M7.4 6.4a7 7 0 1 0 9.2 0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function ArrowDown({ size = 16 }: { size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">

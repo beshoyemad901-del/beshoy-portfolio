@@ -92,7 +92,8 @@ a line to `videos` in `src/content/site.ts`.
 | --- | --- |
 | `src/styles/base.css` | Colours, fonts, type scale, buttons, the hero, the navigation |
 | `src/styles/sections.css` | One block per section, in page order |
-| `src/styles/media.css` | The gallery, videos, overlays, every breakpoint, reduced motion |
+| `src/styles/media.css` | The gallery, the full-screen video, overlays, every breakpoint, reduced motion |
+| `src/styles/scene.css` | The set: the opening, the backdrop doodles, the quill pointer, the reels TV, the contact channels |
 
 Colours are at the top of `base.css` (`--navy`, `--cream`, `--accent`). Fonts are loaded in
 `index.html` (Fraunces for headlines, Inter for text, IBM Plex Sans Arabic for Arabic);
@@ -114,6 +115,19 @@ move the line.
   piece opens it full screen with a FLIP transition from the tile you clicked.
 - `src/components/Hero.tsx` — the name builds letter by letter, the collage drifts with the
   scroll, the cycling word scrambles into each new value.
+- `src/components/Opening.tsx` — the set switching on: a line snaps open into a picture, the
+  tube throws static, his name and title settle on the screen, then the picture collapses to a
+  dot. Skipped for reduced motion, and a click, a tap, a scroll or any key skips it.
+- `src/components/Videos.tsx` — the reels on an old set. The channel strip is the dial: pick a
+  channel and the picture bursts into static before the next reel plays in the box. The knobs
+  work the set (power plays and pauses, the second knob brings the sound up) and the button
+  under the screen opens the whole cut full size.
+- `src/components/Backdrop.tsx` — the doodles behind the copy: a pen that draws one long line
+  as the page is read, and thought bubbles that swell and pop as you pass them. One fixed
+  layer, drawn from the page's scroll progress, and not rendered at all for reduced motion.
+- `src/components/Quill.tsx` — the pointer as a writing quill: the nib sits on the pointer, the
+  feather leans with the direction of travel, and the tip leaves an ink line that fades behind
+  it. Any element with `data-cursor="…"` lends the quill a label. Off on touch devices.
 - `src/components/Experience.tsx` — the timeline rule fills as the section crosses the screen.
 - `src/components/Brands.tsx` — two logo rows that lean into the scroll speed.
 - `media.css` ends with a `@supports (animation-timeline: view())` block: on browsers that
@@ -133,9 +147,10 @@ public/work/             the design pieces, video posters, grain texture
 public/media/            the nine video files
 public/logos/            the brand logos
 src/content/             all copy and data
-src/components/          one file per section, plus Nav, Cursor, Grain, Intro, Marks
+src/components/          one file per section, plus Nav, Opening, Backdrop, Quill, Grain,
+                         Noise (the CRT static), Marks (the inline icons)
 src/lib/motion.tsx       the motion primitives
-src/styles/              base, sections, media (responsive)
+src/styles/              base, sections, media (responsive), scene (the set)
 ```
 
 ## Deploy checklist
@@ -143,6 +158,13 @@ src/styles/              base, sections, media (responsive)
 - [ ] `npm run build` finishes without errors
 - [ ] `npm run preview` looks right at phone width and laptop width
 - [ ] `npm run deploy` finishes and the live URL shows the new version
+
+## The set, in one line
+
+The page is dressed as an old television: it switches on when you arrive, the reels live inside
+a CRT with a channel strip, and the pointer is a quill. If that ever stops being the look you
+want, `Opening.tsx`, the TV half of `Videos.tsx`, `Quill.tsx` and `Backdrop.tsx` can each be
+deleted on their own; `App.tsx` is the only place that lists them.
 
 ## Notes
 

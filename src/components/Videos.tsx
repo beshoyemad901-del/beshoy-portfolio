@@ -1,39 +1,8 @@
 import * as React from 'react';
 import { videos, type Video } from '../content/site';
 import { Reveal, SplitText, useEscape, useScrollLock } from '../lib/motion';
-import { CloseMark, PlayMark } from './Marks';
-
-function VideoCard({ item, onOpen }: { item: Video; onOpen: () => void }) {
-  const [hover, setHover] = React.useState(false);
-
-  return (
-    <button
-      type="button"
-      className={`video${item.wide ? ' is-wide' : ''}`}
-      onClick={onOpen}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setHover(true)}
-      onBlur={() => setHover(false)}
-      aria-label={`Play ${item.label}`}
-      data-cursor="Play"
-    >
-      <span className="video-cover">
-        <img src={item.cover} alt="" loading="lazy" />
-        {hover && (
-          <video className="video-preview" src={item.clip} poster={item.cover} muted loop autoPlay playsInline />
-        )}
-        <span className="video-play" aria-hidden="true">
-          <PlayMark />
-        </span>
-      </span>
-      <span className="video-meta">
-        <span className="video-title">{item.label}</span>
-        {item.kind !== item.label && <span className="video-kind">{item.kind}</span>}
-      </span>
-    </button>
-  );
-}
+import { CloseMark, PlayMark, PowerMark } from './Marks';
+import { Noise } from './Noise';
 
 function VideoSheet({ item, onClose }: { item: Video; onClose: () => void }) {
   useScrollLock(true);
@@ -53,8 +22,56 @@ function VideoSheet({ item, onClose }: { item: Video; onClose: () => void }) {
   );
 }
 
+/**
+ * The reels, on an old set. The dial down the side is the channel strip: pick a
+ * channel and the screen bursts into static, then plays that reel inside the box.
+ * The knobs on the deck work the set: power plays and pauses, the second knob
+ * brings the sound up, and the button under the screen opens the full cut.
+ */
 export function Videos() {
-  const [active, setActive] = React.useState<Video | null>(null);
+  const [channel, setChannel] = React.useState(0);
+  const [switching, setSwitching] = React.useState(false);
+  const [sound, setSound] = React.useState(false);
+  const [playing, setPlaying] = React.useState(true);
+  const [sheet, setSheet] = React.useState<Video | null>(null);
+  const screen = React.useRef<HTMLVideoElement | null>(null);
+  const timer = React.useRef(0);
+
+  const active = videos[channel];
+
+  const tune = (next: number) => {
+    if (next === channel) return;
+    window.clearTimeout(timer.current);
+    setSwitching(true);
+    setChannel(next);
+    setPlaying(true);
+    timer.current = window.setTimeout(() => setSwitching(false), 340);
+  };
+
+  React.useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  React.useEffect(() => {
+    const node = screen.current;
+    if (!node) return;
+    const started = node.play();
+    if (started && typeof started.catch === 'function') started.catch(() => setPlaying(false));
+  }, [channel]);
+
+  const toggle = () => {
+    const node = screen.current;
+    if (!node) return;
+    if (node.paused) {
+      void node.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    } else {
+      node.pause();
+      setPlaying(false);
+    }
+  };
+
+  const step = (direction: 1 | -1) => {
+    const next = (channel + direction + videos.length) % videos.length;
+    tune(next);
+  };
 
   return (
     <section className="band band--cream" id="videos" aria-labelledby="videos-title">
@@ -63,33 +80,132 @@ export function Videos() {
           <p className="eyebrow">
             <span className="eyebrow-num">08</span>
             <span className="eyebrow-dash" />
-            <span>Videos</span>
+            <span>Reels</span>
           </p>
         </Reveal>
 
         <Reveal delay={60}>
           <h2 className="h2" id="videos-title">
-            <SplitText text="Reels and cuts." />
+            <SplitText text="Reels, on air." />
           </h2>
         </Reveal>
 
         <Reveal delay={100}>
           <p className="lede">
-            All {videos.length} play here, full length. Hover a card for a silent preview, then open it to watch
-            the whole cut.
+            Nine cuts on one old set. Turn the dial: the picture goes to static, the next channel comes up, and the
+            reel plays inside the box.
           </p>
         </Reveal>
 
-        <div className="videos">
-          {videos.map((item, index) => (
-            <Reveal key={item.id} delay={index * 45} className={item.wide ? 'videos-wide' : ''}>
-              <VideoCard item={item} onOpen={() => setActive(item)} />
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={140}>
+          <div className="tv-rig">
+            <div className="tv">
+              <div className="tv-set">
+                <div className="tv-screen">
+                  <img className="tv-fill" src={active.cover} alt="" aria-hidden="true" />
+                  <video
+                    key={active.id}
+                    ref={screen}
+                    className="tv-video"
+                    src={active.clip}
+                    poster={active.cover}
+                    muted={!sound}
+                    loop
+                    playsInline
+                    autoPlay
+                    onClick={toggle}
+                    data-cursor={playing ? 'Pause' : 'Play'}
+                  />
+
+                  <span className="tv-scan" aria-hidden="true" />
+                  <span className="tv-roll" aria-hidden="true" />
+                  <span className="tv-glare" aria-hidden="true" />
+                  <span className="tv-scrim" aria-hidden="true" />
+
+                  <div className="tv-osd" aria-hidden="true">
+                    <span>CH {String(channel + 1).padStart(2, '0')}</span>
+                    <span className="tv-onair">
+                      <i />
+                      On air
+                    </span>
+                  </div>
+
+                  <p className="tv-caption">
+                    {active.label}
+                    <span>{active.kind}</span>
+                  </p>
+
+                  <div className={`tv-static${switching ? ' is-on' : ''}`} aria-hidden="true">
+                    <Noise fps={26} />
+                  </div>
+                </div>
+
+                <div className="tv-deck">
+                  <span className="tv-brand">BESHOY-VISION</span>
+                  <span className="tv-grille" aria-hidden="true" />
+                  <button
+                    type="button"
+                    className={`tv-knob${playing ? ' is-on' : ''}`}
+                    onClick={toggle}
+                    aria-label={playing ? 'Pause the reel' : 'Play the reel'}
+                    data-cursor={playing ? 'Pause' : 'Play'}
+                  >
+                    <PowerMark />
+                  </button>
+                  <button
+                    type="button"
+                    className={`tv-knob tv-knob--sound${sound ? ' is-on' : ''}`}
+                    onClick={() => setSound((value) => !value)}
+                    aria-label={sound ? 'Mute the reel' : 'Turn the sound on'}
+                    data-cursor={sound ? 'Mute' : 'Sound'}
+                  >
+                    <span className="tv-knob-mark" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="tv-full"
+                    onClick={() => setSheet(active)}
+                    data-cursor="Full"
+                  >
+                    <PlayMark size={13} />
+                    Full screen
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="tv-side">
+              <p className="tv-side-label">Channel strip</p>
+              <div className="tv-dial" role="tablist" aria-label="Reels">
+                {videos.map((item, index) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === channel}
+                    className={`tv-ch${index === channel ? ' is-on' : ''}`}
+                    onClick={() => tune(index)}
+                  >
+                    <span className="tv-ch-num">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="tv-ch-label">{item.label}</span>
+                    <span className="tv-ch-dot" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+              <div className="tv-step">
+                <button type="button" onClick={() => step(-1)} aria-label="Previous channel">
+                  CH −
+                </button>
+                <button type="button" onClick={() => step(1)} aria-label="Next channel">
+                  CH +
+                </button>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
 
-      {active && <VideoSheet item={active} onClose={() => setActive(null)} />}
+      {sheet && <VideoSheet item={sheet} onClose={() => setSheet(null)} />}
     </section>
   );
 }

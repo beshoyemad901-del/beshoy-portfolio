@@ -350,110 +350,6 @@ a {
   100% { transform: translate3d(0, 0, 0); }
 }
 
-.cursor,
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 300;
-  pointer-events: none;
-  border-radius: 50%;
-}
-
-.cursor {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1px solid rgba(243, 236, 226, 0.55);
-  display: grid;
-  place-items: center;
-  transition: width 300ms var(--ease), height 300ms var(--ease), margin 300ms var(--ease),
-    background 300ms var(--ease), border-color 300ms var(--ease);
-}
-
-.cursor-dot {
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  background: var(--accent);
-}
-
-.cursor-label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #fff;
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 260ms var(--ease), transform 260ms var(--ease);
-}
-
-html.cursor-hot .cursor {
-  width: 84px;
-  height: 84px;
-  margin: -42px 0 0 -42px;
-  background: var(--accent);
-  border-color: transparent;
-}
-
-html.cursor-hot .cursor-label {
-  opacity: 1;
-  transform: none;
-}
-
-html.has-cursor,
-html.has-cursor * {
-  cursor: none;
-}
-
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 400;
-  display: grid;
-  place-content: center;
-  gap: 22px;
-  justify-items: center;
-  background: var(--navy-deep);
-  transition: opacity 620ms var(--ease), visibility 620ms;
-}
-
-.intro-mark {
-  font-family: var(--serif);
-  font-size: 44px;
-  letter-spacing: 0.06em;
-  color: var(--cream);
-  animation: intro-mark 900ms var(--ease-out) both;
-}
-
-.intro-bar {
-  display: block;
-  width: 120px;
-  height: 2px;
-  background: rgba(243, 236, 226, 0.16);
-  overflow: hidden;
-}
-
-.intro-bar-fill {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: var(--accent);
-  transform-origin: left;
-  animation: intro-bar 1100ms var(--ease) both;
-}
-
-@keyframes intro-mark {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes intro-bar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 /* ==========================================================================
    Nav
    ========================================================================== */
@@ -749,6 +645,8 @@ html.has-cursor * {
   align-items: baseline;
   gap: 12px;
   margin: clamp(20px, 3.4vh, 34px) 0 0;
+  flex-wrap: wrap;
+  row-gap: 2px;
   font-size: clamp(14px, 2vw, 19px);
   letter-spacing: -0.01em;
 }
