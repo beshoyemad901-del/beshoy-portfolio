@@ -17,29 +17,6 @@
   padding-block: clamp(64px, 9vh, 96px);
 }
 
-.visuals.is-pinned .visuals-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 0;
-  padding-block: clamp(58px, 8vh, 86px) clamp(20px, 4vh, 40px);
-  justify-content: flex-start;
-}
-
-.visuals.is-pinned .visuals-body {
-  flex: 1;
-  min-height: 0;
-  align-items: center;
-}
-
-.visuals.is-pinned .tile {
-  flex-basis: clamp(180px, 37vh, 350px);
-}
-
-.visuals.is-pinned .phone {
-  width: clamp(150px, 25vh, 258px);
-}
-
 .visuals.is-grid .visuals-stage {
   position: static;
   height: auto;
@@ -99,14 +76,14 @@
 
 .visuals-body {
   display: grid;
-  grid-template-columns: minmax(200px, 286px) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 44px);
+  grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
   align-items: center;
-  padding-inline: var(--pad);
-  max-width: var(--wrap);
-  margin-inline: auto;
   width: 100%;
   min-height: 0;
+  /* left edge sits on the wrap's margin; the rail runs off the right edge so
+     the strip visibly carries on past the window. */
+  padding-left: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
 }
 
 .visuals-side {
@@ -347,17 +324,43 @@
 .rail-viewport {
   position: relative;
   min-width: 0;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+}
+
+.rail-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.rail-viewport.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
 }
 
 .rail {
+  position: relative;
   display: flex;
   gap: clamp(10px, 1.3vw, 20px);
-  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rail img {
+  -webkit-user-drag: none;
+}
+
+.rail-viewport:focus-visible {
+  outline: 1px solid var(--accent-soft);
+  outline-offset: 6px;
 }
 
 .tile {
-  flex: 0 0 clamp(160px, 19vw, 250px);
+  flex: 0 0 clamp(160px, 17vw, 236px);
   text-align: start;
   scroll-snap-align: start;
 }
@@ -416,18 +419,63 @@
 .rail-arrows {
   display: flex;
   gap: 8px;
-  margin-top: 16px;
+  flex: none;
 }
 
-.visuals:not(.is-pinned) .rail-viewport {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  padding-bottom: 4px;
+.arrow:disabled {
+  opacity: 0.22;
+  pointer-events: none;
 }
 
-.visuals:not(.is-pinned) .rail-viewport::-webkit-scrollbar {
-  display: none;
+/* Foot: how far along the strip is, which piece is in the middle, and the two
+   buttons that walk it a screen at a time. */
+
+.rail-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rail-bar {
+  position: relative;
+  height: 1px;
+  background: var(--rule-dark);
+}
+
+.rail-bar span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: var(--accent);
+  transition: transform 220ms linear;
+}
+
+.rail-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rail-now {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+}
+
+.rail-now em {
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.rail-now span {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  opacity: 0.45;
 }
 
 /* Grid */
@@ -908,7 +956,7 @@
 
 @media (max-width: 1080px) {
   .visuals-body {
-    grid-template-columns: minmax(160px, 210px) minmax(0, 1fr);
+    grid-template-columns: minmax(150px, 196px) minmax(0, 1fr);
   }
 
   .masonry {
@@ -935,27 +983,36 @@
   }
 
   .visuals-tools {
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 
+  /* The rail owns the screen on a phone: full width, one piece and a peek of
+     the next, the phone mock out of the way. */
   .visuals-body {
     grid-template-columns: 1fr;
+    padding-left: 0;
   }
 
   .visuals-side {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .phone {
-    max-width: 132px;
-  }
-
-  .phone-caption,
-  .phone-count,
-  .phone-actions {
     display: none;
+  }
+
+  .rail {
+    padding-inline: var(--pad);
+  }
+
+  .rail-viewport {
+    scroll-padding-inline: var(--pad);
+  }
+
+  .tile {
+    flex: 0 0 min(64vw, 290px);
+  }
+
+  .rail-foot {
+    padding-inline: var(--pad);
   }
 
   .phone-post {
@@ -979,7 +1036,7 @@
   }
 
   .tile {
-    flex-basis: min(58vw, 240px);
+    flex-basis: min(66vw, 270px);
   }
 
   .certs .cert {
