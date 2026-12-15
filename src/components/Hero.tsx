@@ -1,7 +1,6 @@
 import * as React from 'react';
-import { contact, cycleWords, heroCollage, stats, videos } from '../content/site';
-import { designs } from '../content/designs';
-import { useCountUp, useMagnetic, useParallax, useScramble } from '../lib/motion';
+import { contact, heroCollage, stats } from '../content/site';
+import { useCountUp, useMagnetic, useParallax } from '../lib/motion';
 import { ArrowDown, WhatsAppMark } from './Marks';
 
 /** How far each collage tile drifts, relative to the others. */
@@ -30,7 +29,6 @@ function Stat({ value, suffix, label, decimals, run }: { value: number; suffix: 
 export function Hero() {
   const section = useParallax<HTMLElement>(1);
   const [ready, setReady] = React.useState(false);
-  const word = useScramble(cycleWords, ready);
   const primary = useMagnetic<HTMLAnchorElement>(0.28, 10);
   const secondary = useMagnetic<HTMLAnchorElement>(0.2, 7);
 
@@ -38,12 +36,6 @@ export function Hero() {
     const timer = window.setTimeout(() => setReady(true), 620);
     return () => window.clearTimeout(timer);
   }, []);
-
-  // The piece count is read from the content files, so it cannot go stale.
-  const heroStats = React.useMemo(
-    () => [...stats, { value: designs.length + videos.length, suffix: '', label: 'Pieces of work on this page', decimals: 0 }],
-    [],
-  );
 
   const scrollToWork = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById('work');
@@ -78,14 +70,14 @@ export function Hero() {
 
         <h1 className="hero-name" id="hero-name">
           <span className="hero-line">
-            {'BESHOY'.split('').map((letter, index) => (
+            {'Beshoy'.split('').map((letter, index) => (
               <span className="hero-letter" key={`a-${index}`} style={{ ['--i' as string]: index }}>
                 {letter}
               </span>
             ))}
           </span>
           <span className="hero-line">
-            {'SHALABY'.split('').map((letter, index) => (
+            {'Shalaby'.split('').map((letter, index) => (
               <span className="hero-letter" key={`b-${index}`} style={{ ['--i' as string]: index + 7 }}>
                 {letter}
               </span>
@@ -93,15 +85,12 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="hero-cycle">
-          <span className="hero-cycle-label">I work on</span>
-          <span className="hero-cycle-word">{word}</span>
-          <span className="hero-cycle-caret" aria-hidden="true" />
+        <p className="hero-statement">
+          Content marketer. I write the strategy, then make the content that carries it.
         </p>
 
         <p className="hero-lede">
-          Content strategy, copy, calendars and reels for brands in Egypt and Saudi Arabia. 25+ brands, in
-          Arabic and English.
+          3.5 years in Egypt and the Gulf, 25+ brands, from the first idea to the exported file.
         </p>
 
         <div className="hero-actions">
@@ -116,7 +105,7 @@ export function Hero() {
         </div>
 
         <div className="hero-stats">
-          {heroStats.map((stat) => (
+          {stats.map((stat) => (
             <Stat
               key={stat.label}
               value={stat.value}

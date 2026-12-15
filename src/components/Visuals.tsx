@@ -96,9 +96,6 @@ function Phone({ active, total }: { active: number; total: number }) {
         <p className="phone-caption">
           <strong dir="auto">{design.brand}</strong> {design.goal}
         </p>
-        <p className="phone-count">
-          {index + 1} / {total}
-        </p>
         <span className="phone-home" />
       </div>
     </div>
@@ -173,9 +170,6 @@ function Lightbox({
           </span>
         </p>
         <div className="lightbox-actions">
-          <span className="lightbox-count">
-            {index + 1} / {designs.length}
-          </span>
           <button type="button" className="arrow" onClick={() => onStep(-1)} aria-label="Previous piece">
             <ArrowLeft />
           </button>
@@ -389,7 +383,7 @@ export function Visuals() {
           <div className="visuals-head-row">
             <Reveal delay={50}>
               <h2 className="h2" id="visuals-title">
-                <SplitText text={`${designs.length} pieces, one voice.`} />
+                <SplitText text="Every piece, one voice." />
               </h2>
             </Reveal>
 
@@ -467,10 +461,6 @@ export function Visuals() {
                 <span style={{ transform: `scaleX(${Math.max(0.08, progress)})` }} />
               </div>
               <div className="rail-foot-row">
-                <p className="rail-now">
-                  <em>{String(active + 1).padStart(2, '0')}</em>
-                  <span>/ {designs.length}</span>
-                </p>
                 <div className="rail-arrows">
                   <button type="button" className="arrow" onClick={() => page(-1)} disabled={atStart} aria-label="Previous work">
                     <ArrowLeft />
