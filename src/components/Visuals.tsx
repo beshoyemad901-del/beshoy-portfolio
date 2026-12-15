@@ -7,9 +7,91 @@ type Mode = 'rail' | 'grid';
 
 /* ------------------------------------------------------------------- phone */
 
-function Phone({ design, index, total }: { design: (typeof designs)[number]; index: number; total: number }) {
+const FRAME_PACE = 1900;
+const SLIDE_MS = 700;
+const SELECT_HOLD = 5200;
+const STRIP_WINDOW = 3;
+
+/**
+ * The phone in the gallery: its screen rolls through the designs like a film
+ * strip. Each frame is the size of the screen and the piece is fitted whole
+ * inside it, so nothing is cropped and the bars are the phone's own colour.
+ * Only a few frames sit in the DOM at a time, and it only runs while the phone
+ * is on screen. Picking a piece from the rail or the grid jumps the strip to
+ * that piece and holds it long enough to read.
+ */
+function Phone({ active, total }: { active: number; total: number }) {
+  const stageRef = React.useRef<HTMLDivElement | null>(null);
+  const [index, setIndex] = React.useState(active);
+  const [sliding, setSliding] = React.useState(false);
+  const [hover, setHover] = React.useState(false);
+  const [onScreen, setOnScreen] = React.useState(false);
+  const holdUntil = React.useRef(0);
+  const still = React.useMemo(() => reduced(), []);
+
+  React.useEffect(() => {
+    setIndex(active);
+    setSliding(false);
+    holdUntil.current = performance.now() + SELECT_HOLD;
+  }, [active]);
+
+  React.useEffect(() => {
+    const node = stageRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setOnScreen(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => setOnScreen(entries[0].isIntersecting), {
+      threshold: 0.2,
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    if (still || hover || !onScreen || sliding) return;
+    let timer = 0;
+    const tick = () => {
+      const wait = holdUntil.current - performance.now();
+      if (wait > 0) {
+        timer = window.setTimeout(tick, wait + 40);
+        return;
+      }
+      setSliding(true);
+    };
+    timer = window.setTimeout(tick, FRAME_PACE);
+    return () => window.clearTimeout(timer);
+  }, [still, hover, onScreen, sliding, index]);
+
+  React.useEffect(() => {
+    if (!sliding) return;
+    const timer = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % total);
+      setSliding(false);
+    }, SLIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [sliding, total]);
+
+  React.useEffect(() => {
+    for (let i = STRIP_WINDOW; i < STRIP_WINDOW + 2; i += 1) {
+      const next = designs[(index + i) % total];
+      if (next) {
+        const preload = new Image();
+        preload.src = next.src;
+      }
+    }
+  }, [index, total]);
+
+  const design = designs[index];
+  const frames = Array.from({ length: Math.min(STRIP_WINDOW, total) }, (_, i) => designs[(index + i) % total]);
+
   return (
-    <div className="phone" aria-hidden="true">
+    <div
+      className="phone"
+      aria-hidden="true"
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+    >
       <div className="phone-screen">
         <div className="phone-status">
           <span>9:41</span>
@@ -25,8 +107,14 @@ function Phone({ design, index, total }: { design: (typeof designs)[number]; ind
           <span className="phone-title">Posts</span>
           <span className="phone-more">···</span>
         </div>
-        <div className="phone-stage">
-          <img key={design.src} src={design.src} alt="" className="phone-slide" loading="lazy" />
+        <div className="phone-stage" ref={stageRef}>
+          <div className={`phone-roll${sliding ? ' is-sliding' : ''}`}>
+            {frames.map((frame) => (
+              <div className="phone-roll-frame" key={frame.src}>
+                <img src={frame.src} alt="" loading="lazy" decoding="async" />
+              </div>
+            ))}
+          </div>
         </div>
         <div className="phone-actions">
           <span>♡</span>
@@ -291,7 +379,7 @@ export function Visuals() {
         {mode === 'rail' ? (
           <div className="visuals-body">
             <div className="visuals-side">
-              <Phone design={designs[active]} index={active} total={designs.length} />
+              <Phone active={active} total={designs.length} />
               <p className="visuals-caption">
                 <strong>{designs[active].brand}</strong>
                 <span>
