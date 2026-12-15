@@ -17,7 +17,7 @@ export type Design = {
 export const designs: Design[] = [
   { src: 'work/d01.jpg', alt: "Motorcycle rider with the line don't just compete", brand: "Celebrate", goal: "Brand message", format: "Post" },
   { src: 'work/d02.jpg', alt: "Red poster reading: just like that, no app, no cashier link, no complexity", brand: "LOTS", goal: "Loyalty programme", format: "Post" },
-  { src: 'work/d03.jpg', alt: "Chat mock-ups over a red loyalty poster", brand: "LOTS", goal: "App features", format: "Post" },
+  { src: 'work/d03.jpg', alt: "Two five-star customer reviews in a phone frame on a red poster, with App Store and Google Play badges", brand: "Cocktail Services", goal: "App reviews", format: "Post" },
   { src: 'work/d04.jpg', alt: "Calendar and QR stand on a red poster", brand: "LOTS", goal: "Loyalty programme", format: "Post" },
   { src: 'work/d05.jpg', alt: "Phone with a sign-up screen over red", brand: "LOTS", goal: "Sign-up offer", format: "Post" },
   { src: 'work/d07.jpg', alt: "Gift and stamp card beside a phone", brand: "LOTS", goal: "Stamps offer", format: "Post" },
