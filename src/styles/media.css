@@ -731,6 +731,82 @@
   background: #000;
 }
 
+.sheet-strategy {
+  margin-bottom: 26px;
+}
+
+.sheet-strategy-cover {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(15, 22, 41, 0.1);
+  background: #f4efe7;
+}
+
+.sheet-strategy-grid {
+  column-count: 2;
+  column-gap: 10px;
+}
+
+.sheet-strategy-grid img {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  border-radius: 2px;
+  border: 1px solid rgba(15, 22, 41, 0.1);
+  background: #f4efe7;
+}
+
+.sheet-strategy-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 12px 20px;
+  border: 1px solid rgba(15, 22, 41, 0.28);
+  border-radius: 999px;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 240ms ease, border-color 240ms ease;
+}
+
+.sheet-strategy-open span {
+  display: grid;
+  gap: 4px;
+}
+
+.sheet-strategy-open em {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  opacity: 0.5;
+}
+
+.sheet-strategy-open svg {
+  transition: transform 240ms ease;
+}
+
+.sheet-strategy-open:hover {
+  background: rgba(15, 22, 41, 0.06);
+  border-color: rgba(15, 22, 41, 0.5);
+}
+
+.sheet-strategy-open:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .sheet-strategy-grid {
+    column-count: 1;
+  }
+}
+
 .sheet-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;

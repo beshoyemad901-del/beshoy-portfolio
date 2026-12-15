@@ -90,6 +90,30 @@ function CaseSheet({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
           </div>
         )}
 
+        {item.strategy && (
+          <div className="sheet-strategy">
+            <h3 className="sheet-h3">{item.strategy.label}</h3>
+            <img
+              className="sheet-strategy-cover"
+              src={item.strategy.pages[0].src}
+              alt={item.strategy.pages[0].alt}
+              loading="lazy"
+            />
+            <div className="sheet-strategy-grid">
+              {item.strategy.pages.slice(1).map((page) => (
+                <img key={page.src} src={page.src} alt={page.alt} loading="lazy" />
+              ))}
+            </div>
+            <a className="sheet-strategy-open" href={item.strategy.file} target="_blank" rel="noreferrer">
+              <span>
+                Open the full deck
+                <em>{item.strategy.meta}</em>
+              </span>
+              <ArrowRight size={16} />
+            </a>
+          </div>
+        )}
+
         <div className="sheet-cols">
           <div>
             <h3 className="sheet-h3">The challenge</h3>

@@ -134,6 +134,8 @@ export type CaseStudy = {
   /** Wash behind the logo plate, taken from the brand's own artwork. */
   tint: string;
   reel?: { label: string; src: string; poster: string; note: string };
+  /** Pages of the strategy deck shown inside the sheet, plus the deck itself. */
+  strategy?: { label: string; meta: string; file: string; pages: { src: string; alt: string }[] };
 };
 
 export const cases: CaseStudy[] = [
@@ -183,16 +185,38 @@ export const cases: CaseStudy[] = [
     kind: 'Brand and social strategy',
     line: 'A womenswear label that needed a voice before it needed posts.',
     challenge:
-      'A new label with a product line and no language. Every post was starting from nothing, so nothing added up.',
+      'A new Egyptian label launching with nine pieces, no name recognition and no reviews. The category competes on the same two words, quality and elegance, so a fabric promise with nothing behind it reads as one more claim. Trust, not price, is the first thing a new shopper tests.',
     did: [
-      'Wrote the brand strategy: who it dresses, what it promises, how it sounds.',
-      'Built the social strategy and the content calendar from that strategy, not around it.',
+      'Wrote the strategy from the market out: online womenswear in Egypt growing 15-20% into 2025-26, cash on delivery still the default, and the competitors audited by name (JAIDA now, Ellora and Cazameeza next).',
+      'Built the positioning on fabric transparency, so every piece is sold by its fabric name and how it feels, which is the one proof the category only claims.',
+      'Split the buyer in two: the student and first-job woman, 18-25, finding the brand on TikTok and buying on the store, and the young professional, 24-30, paying for fabric and tailoring that last.',
+      'Set the voice, the visual identity direction, the channel plan and the launch roadmap: teaser and waitlist, a limited drop, then reviews and UGC in months two and three.',
       'Produced AI model visuals for the e-store in place of a photoshoot.',
     ],
-    delivered: ['Brand strategy', 'Social strategy', 'Content calendar', 'AI model visuals for the e-store'],
+    delivered: [
+      'Brand strategy',
+      'Positioning and messaging',
+      'Two buyer personas',
+      'Visual identity direction',
+      'Channel and content plan',
+      'Launch roadmap and KPIs',
+      'AI model visuals for the e-store',
+    ],
     images: [],
     logo: 'logos/celune.png',
     tint: '#c3cfe333',
+    strategy: {
+      label: 'The strategy deck',
+      meta: '23 pages · English',
+      file: 'strategy/celune-brand-strategy.pdf',
+      pages: [
+        { src: 'work/celune-strategy-01.jpg', alt: 'Cover of the Cèlune pre-launch brand strategy deck' },
+        { src: 'work/celune-strategy-02.jpg', alt: 'Key insights page: trust before price, different not loud, the heat decides' },
+        { src: 'work/celune-strategy-03.jpg', alt: 'Positioning page: the Egyptian brand that starts with the fabric' },
+        { src: 'work/celune-strategy-04.jpg', alt: 'Mood board of fabrics, pattern paper and a sewing machine' },
+        { src: 'work/celune-strategy-05.jpg', alt: 'Launch roadmap: teaser, launch and growth phase' },
+      ],
+    },
   },
   {
     id: 'lots',
@@ -206,7 +230,7 @@ export const cases: CaseStudy[] = [
       'Turned the personas into the campaign message and the sign-up flow.',
       'Wrote and designed the sign-up post around one action: scan the code.',
     ],
-    delivered: ['Buyer personas', 'Campaign message', 'Sign-up post'],
+    delivered: ['Marketing strategy deck', 'Buyer personas', 'Campaign message', 'Sign-up post'],
     images: [
       { src: 'work/stage-lots.jpg', alt: 'Red poster with a phone scanning a QR code on a stand' },
       {
@@ -217,6 +241,18 @@ export const cases: CaseStudy[] = [
     ],
     logo: 'logos/lots.png',
     tint: '#d8362f33',
+    strategy: {
+      label: 'The strategy deck',
+      meta: '13 pages · Strategy 2026',
+      file: 'strategy/lots-marketing-strategy.pdf',
+      pages: [
+        { src: 'work/lots-strategy-01.jpg', alt: 'Cover of the LOTS marketing strategy, 2026, for KSA, UAE, Lebanon and the GCC' },
+        { src: 'work/lots-strategy-02.jpg', alt: 'Our unique selling point: six claims, from wallet-based loyalty to push and multi-location' },
+        { src: 'work/lots-strategy-03.jpg', alt: 'Buyer personas: four business owners across KSA and the UAE, with what each one wants' },
+        { src: 'work/lots-strategy-04.jpg', alt: 'Brand positioning: supporting messages, positioning statement and tone of voice' },
+        { src: 'work/lots-strategy-05.jpg', alt: 'Content pillars: awareness, offers and conversion, product demo and engagement' },
+      ],
+    },
   },
   {
     id: 'cimilre',
@@ -242,6 +278,18 @@ export const cases: CaseStudy[] = [
     ],
     logo: 'logos/cimilre.png',
     tint: '#e39aa833',
+    strategy: {
+      label: 'The strategy deck',
+      meta: '18 pages · Arabic',
+      file: 'strategy/cimilre-marketing-strategy.pdf',
+      pages: [
+        { src: 'work/cimilre-strategy-01.jpg', alt: 'Cover of the Cimilre KSA marketing strategy' },
+        { src: 'work/cimilre-strategy-02.jpg', alt: 'SMART goals: reach, conversion and repeat purchase inside 90 days' },
+        { src: 'work/cimilre-strategy-03.jpg', alt: 'Buyer personas, starting with the new mother, her age, her day and what she wants' },
+        { src: 'work/cimilre-strategy-04.jpg', alt: 'Channel recommendations and the proposed budget split' },
+        { src: 'work/cimilre-strategy-05.jpg', alt: 'Content pillars: education, brand and trust, retention and social proof' },
+      ],
+    },
     reel: {
       label: 'The reel',
       src: 'media/product-launch.mp4',
