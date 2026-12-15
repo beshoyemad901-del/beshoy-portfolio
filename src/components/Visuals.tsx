@@ -14,13 +14,23 @@ const STRIP_WINDOW = 3;
 
 /**
  * The phone in the gallery: its screen rolls through the designs like a film
- * strip. Each frame is the size of the screen and the piece is fitted whole
- * inside it, so nothing is cropped and the bars are the phone's own colour.
- * Only a few frames sit in the DOM at a time, and it only runs while the phone
- * is on screen. Picking a piece from the rail or the grid jumps the strip to
- * that piece and holds it long enough to read.
+ * strip. Every frame is the 4:5 shape of the pieces, so a design fills its
+ * frame edge to edge, and the phone's own chrome takes up the rest of the
+ * screen. The few pieces that are not 4:5 sit whole over a blurred copy of
+ * themselves, so the frame is never empty and nothing is cropped. Only a few
+ * frames sit in the DOM at a time, and it only runs while the phone is on
+ * screen. Picking a piece from the rail jumps the strip to that piece, holds it
+ * long enough to read, and tells the section which piece is showing.
  */
-function Phone({ active, total }: { active: number; total: number }) {
+function Phone({
+  active,
+  total,
+  onIndex,
+}: {
+  active: number;
+  total: number;
+  onIndex?: (index: number) => void;
+}) {
   const stageRef = React.useRef<HTMLDivElement | null>(null);
   const [index, setIndex] = React.useState(active);
   const [sliding, setSliding] = React.useState(false);
@@ -73,6 +83,10 @@ function Phone({ active, total }: { active: number; total: number }) {
   }, [sliding, total]);
 
   React.useEffect(() => {
+    onIndex?.(index);
+  }, [index, onIndex]);
+
+  React.useEffect(() => {
     for (let i = STRIP_WINDOW; i < STRIP_WINDOW + 2; i += 1) {
       const next = designs[(index + i) % total];
       if (next) {
@@ -107,10 +121,20 @@ function Phone({ active, total }: { active: number; total: number }) {
           <span className="phone-title">Posts</span>
           <span className="phone-more">···</span>
         </div>
+        <div className="phone-post">
+          <span className="phone-avatar">{design.brand.slice(0, 1)}</span>
+          <span className="phone-handle">{design.brand}</span>
+          <span className="phone-more">···</span>
+        </div>
         <div className="phone-stage" ref={stageRef}>
           <div className={`phone-roll${sliding ? ' is-sliding' : ''}`}>
             {frames.map((frame) => (
               <div className="phone-roll-frame" key={frame.src}>
+                <span
+                  className="phone-roll-fill"
+                  style={{ backgroundImage: `url(${frame.src})` }}
+                  aria-hidden="true"
+                />
                 <img src={frame.src} alt="" loading="lazy" decoding="async" />
               </div>
             ))}
@@ -127,6 +151,7 @@ function Phone({ active, total }: { active: number; total: number }) {
         <p className="phone-count">
           {index + 1} / {total}
         </p>
+        <span className="phone-home" />
       </div>
     </div>
   );
@@ -229,6 +254,7 @@ function Lightbox({
 export function Visuals() {
   const [mode, setMode] = React.useState<Mode>('rail');
   const [active, setActive] = React.useState(0);
+  const [shown, setShown] = React.useState(0);
   const [lightbox, setLightbox] = React.useState<{ index: number; origin: Origin | null } | null>(null);
   const [distance, setDistance] = React.useState(0);
 
@@ -379,11 +405,11 @@ export function Visuals() {
         {mode === 'rail' ? (
           <div className="visuals-body">
             <div className="visuals-side">
-              <Phone active={active} total={designs.length} />
+              <Phone active={active} total={designs.length} onIndex={setShown} />
               <p className="visuals-caption">
-                <strong>{designs[active].brand}</strong>
+                <strong>{designs[shown].brand}</strong>
                 <span>
-                  {designs[active].goal} · {designs[active].format}
+                  {designs[shown].goal} · {designs[shown].format}
                 </span>
               </p>
             </div>

@@ -155,7 +155,51 @@
   border-radius: 24px;
   overflow: hidden;
   background: #0d1220;
-  aspect-ratio: 9 / 19;
+}
+
+/* The post row keeps the phone's shape honest now that the frame, not the
+   screen, sets the picture's proportions. */
+.phone-post {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 8px;
+}
+
+.phone-avatar {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #e2542c, #8a2b16);
+  color: #f6efe6;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.phone-handle {
+  flex: 1;
+  min-width: 0;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.phone-home {
+  display: block;
+  width: 32%;
+  height: 3px;
+  margin: 4px auto 7px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.22;
 }
 
 .phone-status {
@@ -206,8 +250,9 @@
 
 .phone-stage {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #0a0f1c;
 }
@@ -224,15 +269,27 @@
 }
 
 .phone-roll-frame {
+  position: relative;
   flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   height: 100%;
+  overflow: hidden;
   background: #0a0f1c;
 }
 
+/* A piece that is not 4:5 sits whole over a blurred copy of itself, so the
+   frame is filled edge to edge and nothing is ever cropped. */
+.phone-roll-fill {
+  position: absolute;
+  inset: -14%;
+  background-position: center;
+  background-size: cover;
+  filter: blur(14px) saturate(1.1);
+  opacity: 0.95;
+}
+
 .phone-roll-frame img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
@@ -259,11 +316,18 @@
 }
 
 .phone-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
   margin: 0;
-  padding: 0 12px 4px;
+  padding: 0 12px 5px;
   font-size: 8.5px;
-  line-height: 1.4;
+  line-height: 1.45;
   opacity: 0.72;
+}
+
+.phone-caption span {
+  opacity: 0.75;
 }
 
 .phone-caption strong {
@@ -272,7 +336,7 @@
 
 .phone-count {
   margin: 0;
-  padding: 0 12px 10px;
+  padding: 0 12px 4px;
   font-size: 8px;
   letter-spacing: 0.1em;
   opacity: 0.4;
@@ -783,6 +847,26 @@
   .phone-count,
   .phone-actions {
     display: none;
+  }
+
+  .phone-post {
+    gap: 5px;
+    padding: 6px 9px 7px;
+  }
+
+  .phone-avatar {
+    width: 14px;
+    height: 14px;
+    font-size: 6px;
+  }
+
+  .phone-handle {
+    font-size: 6.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .phone-home {
+    margin: 3px auto 5px;
   }
 
   .tile {
