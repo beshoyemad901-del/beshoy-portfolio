@@ -770,7 +770,9 @@
   margin-top: 6px;
 }
 
-.timeline-item:last-child {
+/* Each item sits inside its own reveal wrapper, so :last-child would match every
+   one of them. Scope it to the real last item instead. */
+.timeline > .reveal:last-child .timeline-item {
   padding-bottom: 0;
 }
 
