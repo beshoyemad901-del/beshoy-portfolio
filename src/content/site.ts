@@ -408,11 +408,11 @@ export const logos: { name: string; src: string }[] = [
   { name: 'Sukun Spa', src: 'logos/sukun-spa.png' },
   { name: 'SX', src: 'logos/sx.png' },
   { name: 'Yummy Diet', src: 'logos/yummy-diet.png' },
-  { name: 'Sanaa El Riyada', src: 'logos/handasa.png' },
+  { name: 'Handasa', src: 'logos/handasa.png' },
   { name: 'Doaa Diaa', src: 'logos/doaa.png' },
   { name: 'Lord Alsbtyia', src: 'logos/lord.png' },
-  { name: 'Mahwer', src: 'logos/gear.png' },
-  { name: 'Cèlune', src: 'logos/celune.png' },
+  { name: 'Gear', src: 'logos/gear.png' },
+  { name: 'Celune', src: 'logos/celune.png' },
 ];
 
 export type Certification = {
