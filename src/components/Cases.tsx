@@ -3,40 +3,24 @@ import { cases, type CaseStudy } from '../content/site';
 import { Reveal, SplitText, useEscape, useScrollLock, useTilt } from '../lib/motion';
 import { ArrowRight, CloseMark } from './Marks';
 
-function CaseCard({ item, index, onOpen }: { item: CaseStudy; index: number; onOpen: () => void }) {
+function CaseCard({ item, index, wide, onOpen }: { item: CaseStudy; index: number; wide: boolean; onOpen: () => void }) {
   const tilt = useTilt<HTMLButtonElement>(4);
 
   return (
     <button
       type="button"
-      className={`case${item.images.length === 0 ? ' is-type' : ''}`}
+      className={`case${wide ? ' case--wide' : ''}`}
       onClick={onOpen}
       ref={tilt}
       data-cursor="Read"
       aria-label={`Read the ${item.brand} case study`}
-      style={{ ['--i' as string]: index }}
+      style={{ ['--i' as string]: index, ['--tint' as string]: item.tint }}
     >
-      {item.images.length > 0 ? (
-        <span className="case-media">
-          <img src={item.images[0].src} alt={item.images[0].alt} loading="lazy" />
+      <span className="case-media">
+        <span className="case-plate">
+          <img src={item.logo} alt={`${item.brand} logo`} loading="lazy" />
         </span>
-      ) : (
-        <span className="case-type" aria-hidden="true">
-          <span className="case-type-head">
-            <span className="case-type-word">{item.brand}</span>
-            <span className="case-type-sub">{item.kind}</span>
-          </span>
-          <span className="case-type-quote">{item.challenge}</span>
-          <span className="case-type-rule" />
-          <span className="case-type-list">
-            {item.delivered.map((line) => (
-              <span className="case-type-item" key={line}>
-                {line}
-              </span>
-            ))}
-          </span>
-        </span>
-      )}
+      </span>
 
       <span className="case-body">
         <span className="case-kind">{item.kind}</span>
@@ -91,6 +75,21 @@ function CaseSheet({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
           </div>
         )}
 
+        {item.reel && (
+          <div className="sheet-reel">
+            <h3 className="sheet-h3">{item.reel.label}</h3>
+            <video
+              className="sheet-video"
+              src={item.reel.src}
+              poster={item.reel.poster}
+              controls
+              playsInline
+              preload="metadata"
+            />
+            <p>{item.reel.note}</p>
+          </div>
+        )}
+
         <div className="sheet-cols">
           <div>
             <h3 className="sheet-h3">The challenge</h3>
@@ -135,7 +134,7 @@ export function Cases() {
 
         <Reveal delay={60}>
           <h2 className="h2" id="cases-title">
-            <SplitText text="Four briefs, opened up." />
+            <SplitText text="Five briefs, opened up." />
           </h2>
         </Reveal>
 
@@ -145,8 +144,13 @@ export function Cases() {
 
         <div className="cases">
           {cases.map((item, index) => (
-            <Reveal key={item.id} delay={index * 70}>
-              <CaseCard item={item} index={index} onOpen={() => setActive(item)} />
+            <Reveal key={item.id} delay={index * 70} className="cases-item">
+              <CaseCard
+                item={item}
+                index={index}
+                wide={index === cases.length - 1 && cases.length % 2 === 1}
+                onOpen={() => setActive(item)}
+              />
             </Reveal>
           ))}
         </div>

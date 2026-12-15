@@ -129,6 +129,11 @@ export type CaseStudy = {
   did: string[];
   delivered: string[];
   images: { src: string; alt: string }[];
+  /** The brand's own mark, shown on the outside of the card. */
+  logo: string;
+  /** Wash behind the logo plate, taken from the brand's own artwork. */
+  tint: string;
+  reel?: { label: string; src: string; poster: string; note: string };
 };
 
 export const cases: CaseStudy[] = [
@@ -149,6 +154,8 @@ export const cases: CaseStudy[] = [
       { src: 'work/western-20.jpg', alt: 'Poster with a giant number 20 over a dump truck at a building site' },
       { src: 'work/western-container.jpg', alt: 'Poster with a phone showing a container-ordering page beside a building site' },
     ],
+    logo: 'logos/western.png',
+    tint: '#d9a25333',
   },
   {
     id: 'saddle',
@@ -167,6 +174,8 @@ export const cases: CaseStudy[] = [
       { src: 'work/saddle-horse-eye.jpg', alt: 'A horse eye with a cup of coffee reflected in it' },
       { src: 'work/saddle-cup.jpg', alt: 'A coffee cup on navy cloth with dates on a plate beside it' },
     ],
+    logo: 'logos/saddle.png',
+    tint: '#c9a24a33',
   },
   {
     id: 'celune',
@@ -182,6 +191,8 @@ export const cases: CaseStudy[] = [
     ],
     delivered: ['Brand strategy', 'Social strategy', 'Content calendar', 'AI model visuals for the e-store'],
     images: [],
+    logo: 'logos/celune.png',
+    tint: '#c3cfe333',
   },
   {
     id: 'lots',
@@ -204,6 +215,39 @@ export const cases: CaseStudy[] = [
       },
       { src: 'work/d07.jpg', alt: 'Red poster with a phone collecting stamps beside a wrapped gift' },
     ],
+    logo: 'logos/lots.png',
+    tint: '#d8362f33',
+  },
+  {
+    id: 'cimilre',
+    brand: 'Cimilre KSA',
+    kind: 'Marketing strategy and content',
+    line: 'The exclusive Cimilre agent in Saudi Arabia, selling breast pumps to mothers who read the reviews before they read a spec.',
+    challenge:
+      'The store\u2019s one real advantage was being the official agent, and nothing on the site proved it. The blog had been quiet since 2023, the models were never compared side by side, and unofficial sellers undercut the price on the marketplaces. Medela and Philips Avent bring medical credibility and shelf space, Momcozy brings the wearable device and the ad budget. The decision is emotional before it is technical, so trust had to be the strategy, not a line on a banner.',
+    did: [
+      'Built the strategy around the thing competitors cannot copy: the exclusive registered agency, the two-year warranty and the reviews already sitting on the store.',
+      'Researched the buyer and split her into personas: the first-time mother who needs the device explained, the working mother who needs it to fit her day, and the family member buying it as a gift.',
+      'Set the content pillars from that research (education, trust and identity, social proof, care after the sale) and gave each one a format, a platform and a job in the journey.',
+      'Set the numbers the work is judged on: 50% more reach inside 90 days, 3x conversion on the purchase path, 35% repeat purchase, with the KPI map and the budget split across content, paid, tools, design and reporting.',
+      'Wrote the tone of voice: warm, from mother to mother, feelings before specifications, and a fast human reply.',
+    ],
+    delivered: ['Marketing strategy', 'Buyer personas', 'Content pillars', 'KPI map and action plan', 'Product and offer posts', 'One reel'],
+    images: [
+      { src: 'work/d16.jpg', alt: 'Pink flatlay of the pump, the cups and the milk bags' },
+      { src: 'work/d17.jpg', alt: 'Pink poster built out of customer chat bubbles' },
+      { src: 'work/d18.jpg', alt: 'A mother working at a desk with the pump beside her' },
+      { src: 'work/d19.jpg', alt: 'The pump between two prices on pink' },
+      { src: 'work/d20.jpg', alt: 'The pump sitting on a pink gift set' },
+    ],
+    logo: 'logos/cimilre.png',
+    tint: '#e39aa833',
+    reel: {
+      label: 'The reel',
+      src: 'media/product-launch.mp4',
+      poster: 'work/video-03.jpg',
+      note: 'A 37-second reel for the new-mother audience, set in the nursery she is actually preparing, so the pump arrives as part of the room instead of as a product shot.',
+    },
   },
 ];
 

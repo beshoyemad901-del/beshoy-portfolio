@@ -698,6 +698,39 @@
   border-radius: 2px;
 }
 
+.sheet-reel {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 28px);
+  align-items: start;
+  margin-bottom: 26px;
+}
+
+.sheet-reel .sheet-h3 {
+  grid-column: 1 / -1;
+}
+
+.sheet-reel p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.82;
+}
+
+@media (max-width: 760px) {
+  .sheet-reel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sheet-video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 2px;
+  background: #000;
+}
+
 .sheet-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
