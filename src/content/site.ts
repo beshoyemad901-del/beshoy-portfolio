@@ -129,6 +129,8 @@ export type CaseStudy = {
   did: string[];
   delivered: string[];
   images: { src: string; alt: string }[];
+  /** Designs shown rolling inside the phone mockup in the case sheet. */
+  strip?: { src: string; alt: string }[];
 };
 
 export const cases: CaseStudy[] = [
@@ -198,7 +200,21 @@ export const cases: CaseStudy[] = [
     delivered: ['Buyer personas', 'Campaign message', 'Sign-up post'],
     images: [
       { src: 'work/stage-lots.jpg', alt: 'Red poster with a phone scanning a QR code on a stand' },
-      { src: 'work/wall-arena.jpg', alt: 'Real estate poster with a chess board and a golden pawn' },
+      {
+        src: 'work/d02.jpg',
+        alt: 'Red poster reading بس كذا. لا تطبق، لا ربط كاشير، لا تعقيد over the line THAT’S IT. NO APP. NO POS. NO HASSLE',
+      },
+      { src: 'work/d07.jpg', alt: 'Red poster with a phone collecting stamps beside a wrapped gift' },
+    ],
+    strip: [
+      { src: 'work/stage-lots.jpg', alt: 'Scan the QR code' },
+      { src: 'work/d02.jpg', alt: 'No app, no POS, no hassle' },
+      { src: 'work/d03.jpg', alt: 'Notifications over the red poster' },
+      { src: 'work/d04.jpg', alt: 'A full loyalty program' },
+      { src: 'work/d05.jpg', alt: 'The card in your phone, with Apple and Google Wallet' },
+      { src: 'work/d07.jpg', alt: 'Stamps collecting towards a gift' },
+      { src: 'work/d09.jpg', alt: 'One visit, never coming back' },
+      { src: 'work/lots-story.jpg', alt: 'Story cut of the one-visit poster' },
     ],
   },
 ];

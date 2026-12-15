@@ -51,6 +51,30 @@ function CaseCard({ item, index, onOpen }: { item: CaseStudy; index: number; onO
   );
 }
 
+function CasePhone({ slides }: { slides: { src: string; alt: string }[] }) {
+  const loop = [...slides, ...slides];
+
+  return (
+    <figure className="case-phone">
+      <div className="case-phone-frame" aria-hidden="true">
+        <span className="case-phone-notch" />
+        <div className="case-phone-screen">
+          <div className="film-strip">
+            {loop.map((slide, index) => (
+              <div className="film-frame" key={`${slide.src}-${index}`}>
+                <img src={slide.src} alt="" loading="lazy" />
+              </div>
+            ))}
+          </div>
+          <span className="film-perf film-perf--l" />
+          <span className="film-perf film-perf--r" />
+        </div>
+      </div>
+      <figcaption className="case-phone-caption">{slides.length} designs, rolling</figcaption>
+    </figure>
+  );
+}
+
 function CaseSheet({ item, onClose }: { item: CaseStudy; onClose: () => void }) {
   useScrollLock(true);
   useEscape(onClose);
@@ -74,10 +98,23 @@ function CaseSheet({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
         <p className="sheet-line">{item.line}</p>
 
         {item.images.length > 0 && (
-          <div className={`sheet-media${item.images.length === 1 ? ' is-single' : ''}`}>
-            {item.images.map((image) => (
+          <div
+            className={`sheet-media${item.images.length === 1 || item.strip ? ' is-single' : ''}`}
+          >
+            {(item.strip ? item.images.slice(0, 1) : item.images).map((image) => (
               <img key={image.src} src={image.src} alt={image.alt} loading="lazy" />
             ))}
+          </div>
+        )}
+
+        {item.strip && item.strip.length > 1 && (
+          <div className="case-feed">
+            <div className="case-feed-shots">
+              {item.images.slice(1).map((image) => (
+                <img key={image.src} src={image.src} alt={image.alt} loading="lazy" />
+              ))}
+            </div>
+            <CasePhone slides={item.strip} />
           </div>
         )}
 
