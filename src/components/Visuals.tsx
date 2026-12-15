@@ -123,7 +123,7 @@ function Phone({
         </div>
         <div className="phone-post">
           <span className="phone-avatar">{design.brand.slice(0, 1)}</span>
-          <span className="phone-handle">{design.brand}</span>
+          <span className="phone-handle" dir="auto">{design.brand}</span>
           <span className="phone-more">···</span>
         </div>
         <div className="phone-stage" ref={stageRef}>
@@ -146,7 +146,7 @@ function Phone({
           <span>➤</span>
         </div>
         <p className="phone-caption">
-          <strong>{design.brand}</strong> {design.goal}
+          <strong dir="auto">{design.brand}</strong> {design.goal}
         </p>
         <p className="phone-count">
           {index + 1} / {total}
@@ -219,7 +219,7 @@ function Lightbox({
 
       <div className="lightbox-bar">
         <p className="lightbox-meta">
-          <strong>{design.brand}</strong>
+          <strong dir="auto">{design.brand}</strong>
           <span>
             {design.goal} · {design.format}
           </span>
@@ -407,7 +407,7 @@ export function Visuals() {
             <div className="visuals-side">
               <Phone active={active} total={designs.length} onIndex={setShown} />
               <p className="visuals-caption">
-                <strong>{designs[shown].brand}</strong>
+                <strong dir="auto">{designs[shown].brand}</strong>
                 <span>
                   {designs[shown].goal} · {designs[shown].format}
                 </span>
@@ -429,7 +429,7 @@ export function Visuals() {
                       <img src={design.src} alt={design.alt} loading="lazy" decoding="async" />
                     </span>
                     <span className="tile-label">
-                      <strong>{design.brand}</strong>
+                      <strong dir="auto">{design.brand}</strong>
                       <span>
                         {design.goal} · {design.format}
                       </span>
@@ -464,7 +464,7 @@ export function Visuals() {
                 >
                   <img src={design.src} alt={design.alt} loading="lazy" />
                   <span className="masonry-label">
-                    {design.brand} · {design.goal}
+                    <span dir="auto">{design.brand}</span> · {design.goal}
                   </span>
                 </button>
               ))}

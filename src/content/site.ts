@@ -412,7 +412,7 @@ export const logos: { name: string; src: string }[] = [
   { name: 'Doaa Diaa', src: 'logos/doaa.png' },
   { name: 'Lord Alsbtyia', src: 'logos/lord.png' },
   { name: 'Gear', src: 'logos/gear.png' },
-  { name: 'Celune', src: 'logos/celune.png' },
+  { name: 'Cèlune', src: 'logos/celune.png' },
 ];
 
 export type Certification = {
