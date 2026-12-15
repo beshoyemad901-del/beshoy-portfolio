@@ -214,7 +214,6 @@ export const cases: CaseStudy[] = [
       { src: 'work/d05.jpg', alt: 'The card in your phone, with Apple and Google Wallet' },
       { src: 'work/d07.jpg', alt: 'Stamps collecting towards a gift' },
       { src: 'work/d09.jpg', alt: 'One visit, never coming back' },
-      { src: 'work/lots-story.jpg', alt: 'Story cut of the one-visit poster' },
     ],
   },
 ];
