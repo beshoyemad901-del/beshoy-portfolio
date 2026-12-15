@@ -91,32 +91,32 @@ export const services = [
   {
     name: 'Content strategy and planning',
     detail: 'The plan behind the posts: who they are for, what they say, and in what order.',
-    sample: '/work/stage-saddle.jpg',
+    sample: 'work/stage-saddle.jpg',
   },
   {
     name: 'Social media content',
     detail: 'Posts, captions and the calendar that keeps an account moving.',
-    sample: '/work/western-20.jpg',
+    sample: 'work/western-20.jpg',
   },
   {
     name: 'Storytelling for brands',
     detail: 'Finding the story a brand can tell again and again, without repeating itself.',
-    sample: '/work/wall-decode.jpg',
+    sample: 'work/wall-decode.jpg',
   },
   {
     name: 'Copywriting',
     detail: 'Words that sound like the brand, in Arabic or English, not like a template.',
-    sample: '/work/wall-acting-1.jpg',
+    sample: 'work/wall-acting-1.jpg',
   },
   {
     name: 'Ad and media production',
     detail: 'Ads and media content, from the idea to the final cut.',
-    sample: '/work/stage-cimilre.jpg',
+    sample: 'work/stage-cimilre.jpg',
   },
   {
     name: 'Community management and trend spotting',
     detail: 'Replies, conversations, and the trends worth joining, and the ones to leave.',
-    sample: '/work/stage-yummy.jpg',
+    sample: 'work/stage-yummy.jpg',
   },
 ];
 
@@ -146,8 +146,8 @@ export const cases: CaseStudy[] = [
     ],
     delivered: ['Six campaign posts', 'One app-ordering post', 'One customer-proof post'],
     images: [
-      { src: '/work/western-20.jpg', alt: 'Poster with a giant number 20 over a dump truck at a building site' },
-      { src: '/work/western-container.jpg', alt: 'Poster with a phone showing a container-ordering page beside a building site' },
+      { src: 'work/western-20.jpg', alt: 'Poster with a giant number 20 over a dump truck at a building site' },
+      { src: 'work/western-container.jpg', alt: 'Poster with a phone showing a container-ordering page beside a building site' },
     ],
   },
   {
@@ -164,8 +164,8 @@ export const cases: CaseStudy[] = [
     ],
     delivered: ['One reel', 'A set of five stills'],
     images: [
-      { src: '/work/saddle-horse-eye.jpg', alt: 'A horse eye with a cup of coffee reflected in it' },
-      { src: '/work/saddle-cup.jpg', alt: 'A coffee cup on navy cloth with dates on a plate beside it' },
+      { src: 'work/saddle-horse-eye.jpg', alt: 'A horse eye with a cup of coffee reflected in it' },
+      { src: 'work/saddle-cup.jpg', alt: 'A coffee cup on navy cloth with dates on a plate beside it' },
     ],
   },
   {
@@ -197,8 +197,8 @@ export const cases: CaseStudy[] = [
     ],
     delivered: ['Buyer personas', 'Campaign message', 'Sign-up post'],
     images: [
-      { src: '/work/stage-lots.jpg', alt: 'Red poster with a phone scanning a QR code on a stand' },
-      { src: '/work/wall-arena.jpg', alt: 'Real estate poster with a chess board and a golden pawn' },
+      { src: 'work/stage-lots.jpg', alt: 'Red poster with a phone scanning a QR code on a stand' },
+      { src: 'work/wall-arena.jpg', alt: 'Real estate poster with a chess board and a golden pawn' },
     ],
   },
 ];
@@ -235,7 +235,7 @@ export const hooks: Hook[] = [
     line: '"من أصالة الخيل… تُسكب القهوة. 🐎☕',
     meta: 'Arabic',
     campaign: 'Coffee campaign',
-    src: '/work/stage-saddle.jpg',
+    src: 'work/stage-saddle.jpg',
     alt: 'Saddle coffee poster: a horse eye with a cup of coffee reflected in it',
     design: 'SADDLE, brand line',
   },
@@ -245,7 +245,7 @@ export const hooks: Hook[] = [
     line: 'DECODE THE BRAND',
     meta: 'English',
     campaign: 'Celebrate',
-    src: '/work/wall-decode.jpg',
+    src: 'work/wall-decode.jpg',
     alt: 'Dark poster of a man in a suit with a puzzle cube for a head',
     design: 'Celebrate, brand reveal',
   },
@@ -255,7 +255,7 @@ export const hooks: Hook[] = [
     line: 'نقلتك أنعم\nمع فورمة',
     meta: 'Arabic',
     campaign: 'FORMA',
-    src: '/work/d98.jpg',
+    src: 'work/d98.jpg',
     alt: 'FORMA ATF DIII bottle beside a gear stick wearing a gold crown',
     design: 'FORMA, transmission fluid',
   },
@@ -282,15 +282,15 @@ export type Video = {
 };
 
 export const videos: Video[] = [
-  { id: 'reel', label: 'Coffee brand reel', kind: 'Brand reel', cover: '/work/reel-featured.jpg', driveId: '1AZBbC06EIu8rhCFcZz5jFgu0YMVKeWv-', clip: '/media/brand-reel.mp4', wide: true },
-  { id: 'food', label: 'Food reel', kind: 'Food reel', cover: '/work/video-01.jpg', driveId: '1S4LLJZJyCSytbd7kefBV0el0qxoyW_kE', clip: '/media/food-reel.mp4' },
-  { id: 'explainer', label: 'Explainer', kind: 'Explainer', cover: '/work/video-02.jpg', driveId: '1RN3S37iuH6JqPwPRZp0KFkn1ebu6ikxX', clip: '/media/explainer.mp4' },
-  { id: 'product', label: 'Product launch', kind: 'Product launch', cover: '/work/video-03.jpg', driveId: '1tiJ02LC9PON0orKD3t441EZUUn_GNe44', clip: '/media/product-launch.mp4' },
-  { id: 'story', label: 'Brand story', kind: 'Brand story', cover: '/work/video-04.jpg', driveId: '1JR_L77-5CZ9TYwyLoQ_20ZQr-QIArXxR', clip: '/media/brand-story.mp4' },
-  { id: 'street', label: 'Street campaign', kind: 'Street campaign', cover: '/work/video-05.jpg', driveId: '18FpM3jr07KuQsKlfaF2Bpqe1RPp29con', clip: '/media/street-campaign.mp4' },
-  { id: 'menu', label: 'Menu launch', kind: 'Menu launch', cover: '/work/video-06.jpg', driveId: '1uDJRnCyHowqc3LV6CM1W_84BhhfAeSJA', clip: '/media/menu-launch.mp4' },
-  { id: 'mascot', label: 'Mascot spot', kind: 'Mascot spot', cover: '/work/video-07.jpg', driveId: '11o8H9EA5gUO8eZx8UOA7DCVJ2aEc0iAW', clip: '/media/mascot.mp4' },
-  { id: 'retail', label: 'Retail spot', kind: 'Retail spot', cover: '/work/video-08.jpg', driveId: '1KyhuYqBwIRciA0uL8JfSbXE1dgPlNbc5', clip: '/media/retail.mp4' },
+  { id: 'reel', label: 'Coffee brand reel', kind: 'Brand reel', cover: 'work/reel-featured.jpg', driveId: '1AZBbC06EIu8rhCFcZz5jFgu0YMVKeWv-', clip: 'media/brand-reel.mp4', wide: true },
+  { id: 'food', label: 'Food reel', kind: 'Food reel', cover: 'work/video-01.jpg', driveId: '1S4LLJZJyCSytbd7kefBV0el0qxoyW_kE', clip: 'media/food-reel.mp4' },
+  { id: 'explainer', label: 'Explainer', kind: 'Explainer', cover: 'work/video-02.jpg', driveId: '1RN3S37iuH6JqPwPRZp0KFkn1ebu6ikxX', clip: 'media/explainer.mp4' },
+  { id: 'product', label: 'Product launch', kind: 'Product launch', cover: 'work/video-03.jpg', driveId: '1tiJ02LC9PON0orKD3t441EZUUn_GNe44', clip: 'media/product-launch.mp4' },
+  { id: 'story', label: 'Brand story', kind: 'Brand story', cover: 'work/video-04.jpg', driveId: '1JR_L77-5CZ9TYwyLoQ_20ZQr-QIArXxR', clip: 'media/brand-story.mp4' },
+  { id: 'street', label: 'Street campaign', kind: 'Street campaign', cover: 'work/video-05.jpg', driveId: '18FpM3jr07KuQsKlfaF2Bpqe1RPp29con', clip: 'media/street-campaign.mp4' },
+  { id: 'menu', label: 'Menu launch', kind: 'Menu launch', cover: 'work/video-06.jpg', driveId: '1uDJRnCyHowqc3LV6CM1W_84BhhfAeSJA', clip: 'media/menu-launch.mp4' },
+  { id: 'mascot', label: 'Mascot spot', kind: 'Mascot spot', cover: 'work/video-07.jpg', driveId: '11o8H9EA5gUO8eZx8UOA7DCVJ2aEc0iAW', clip: 'media/mascot.mp4' },
+  { id: 'retail', label: 'Retail spot', kind: 'Retail spot', cover: 'work/video-08.jpg', driveId: '1KyhuYqBwIRciA0uL8JfSbXE1dgPlNbc5', clip: 'media/retail.mp4' },
 ];
 
 export const experience = [
@@ -300,23 +300,23 @@ export const experience = [
 ];
 
 export const logos: { name: string; src: string }[] = [
-  { name: 'Bendix', src: '/logos/bendix.png' },
-  { name: 'CB Business Completion', src: '/logos/cb.png' },
-  { name: 'FORMA', src: '/logos/forma.png' },
-  { name: 'MOHABA', src: '/logos/mohaba.png' },
-  { name: 'LOTS', src: '/logos/lots.png' },
-  { name: 'Al Manar Group', src: '/logos/al-manar.png' },
-  { name: 'Printroidery', src: '/logos/printroidery.png' },
-  { name: 'Riyada', src: '/logos/riyada.png' },
-  { name: 'SADDLE', src: '/logos/saddle.png' },
-  { name: 'Sukun Spa', src: '/logos/sukun-spa.png' },
-  { name: 'SX', src: '/logos/sx.png' },
-  { name: 'Yummy Diet', src: '/logos/yummy-diet.png' },
-  { name: 'Handasa', src: '/logos/handasa.png' },
-  { name: 'Doaa Diaa', src: '/logos/doaa.png' },
-  { name: 'Lord Alsbtyia', src: '/logos/lord.png' },
-  { name: 'Gear', src: '/logos/gear.png' },
-  { name: 'Celune', src: '/logos/celune.png' },
+  { name: 'Bendix', src: 'logos/bendix.png' },
+  { name: 'CB Business Completion', src: 'logos/cb.png' },
+  { name: 'FORMA', src: 'logos/forma.png' },
+  { name: 'MOHABA', src: 'logos/mohaba.png' },
+  { name: 'LOTS', src: 'logos/lots.png' },
+  { name: 'Al Manar Group', src: 'logos/al-manar.png' },
+  { name: 'Printroidery', src: 'logos/printroidery.png' },
+  { name: 'Riyada', src: 'logos/riyada.png' },
+  { name: 'SADDLE', src: 'logos/saddle.png' },
+  { name: 'Sukun Spa', src: 'logos/sukun-spa.png' },
+  { name: 'SX', src: 'logos/sx.png' },
+  { name: 'Yummy Diet', src: 'logos/yummy-diet.png' },
+  { name: 'Handasa', src: 'logos/handasa.png' },
+  { name: 'Doaa Diaa', src: 'logos/doaa.png' },
+  { name: 'Lord Alsbtyia', src: 'logos/lord.png' },
+  { name: 'Gear', src: 'logos/gear.png' },
+  { name: 'Celune', src: 'logos/celune.png' },
 ];
 
 export type Certification = {
@@ -379,14 +379,14 @@ export const certifications: Certification[] = [
 
 /** The drifting collage behind the hero. */
 export const heroCollage = [
-  '/work/stage-saddle.jpg',
-  '/work/western-20.jpg',
-  '/work/stage-cimilre.jpg',
-  '/work/stage-lots.jpg',
-  '/work/wall-acting-1.jpg',
-  '/work/wall-decode.jpg',
-  '/work/stage-yummy.jpg',
-  '/work/stage-nokhba.jpg',
+  'work/stage-saddle.jpg',
+  'work/western-20.jpg',
+  'work/stage-cimilre.jpg',
+  'work/stage-lots.jpg',
+  'work/wall-acting-1.jpg',
+  'work/wall-decode.jpg',
+  'work/stage-yummy.jpg',
+  'work/stage-nokhba.jpg',
 ];
 
 export const sections = [

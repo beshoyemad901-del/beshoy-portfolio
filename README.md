@@ -65,10 +65,12 @@ All copy lives in two files. You should never need to touch a component to chang
 | `src/content/designs.ts` | The visuals gallery: one line per design |
 | `src/content/site.ts` | Everything else: intro copy, stats, services, case studies, hooks, videos, jobs, logos, certifications, contact details |
 
-**Add a design.** Drop the image into `public/work/` (4:5 works best), then add one line:
+**Add a design.** Drop the image into `public/work/` (4:5 works best), then add one line.
+Paths in the content files are relative on purpose, so the site works from a subfolder
+(`username.github.io/repo-name/`) as well as from a domain root:
 
 ```ts
-{ src: '/work/d107.jpg', alt: 'What the piece shows', brand: 'Brand', goal: 'Goal', format: 'Post' },
+{ src: 'work/d107.jpg', alt: 'What the piece shows', brand: 'Brand', goal: 'Goal', format: 'Post' },
 ```
 
 The gallery, the phone preview, the lightbox and the piece count all read from that list,
