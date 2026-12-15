@@ -79,7 +79,7 @@ export const designs: Design[] = [
   { src: 'work/d64.jpg', alt: "Window cleaners on a glass tower", brand: "FAJR AL-MUTAQADIMA", goal: "Service message", format: "Post" },
   { src: 'work/d67.jpg', alt: "Phone with a booking screen on blue", brand: "FAJR AL-MUTAQADIMA", goal: "App booking", format: "Post" },
   { src: 'work/d68.jpg', alt: "Sofa before and after", brand: "FAJR AL-MUTAQADIMA", goal: "Sofa cleaning", format: "Post" },
-  { src: 'work/d71.jpg', alt: "Living room before and after", brand: "FAJR AL-MUTAQADIMA", goal: "Sofa cleaning", format: "Post" },
+  { src: 'work/d71.jpg', alt: "Living room before and after", brand: "FAJR AL-MUTAQADIMA", goal: "Room cleaning", format: "Post" },
   { src: 'work/d72.jpg', alt: "Products on a tic-tac-toe grid", brand: "FAJR AL-MUTAQADIMA", goal: "Cleaning offer", format: "Post" },
   { src: 'work/d75.jpg', alt: "Headset on a box with a headset on top", brand: "FAJR AL-MUTAQADIMA", goal: "Support", format: "Post" },
   { src: 'work/d78.jpg', alt: "Showroom truck with a map pin", brand: "FAJR AL-MUTAQADIMA", goal: "Location", format: "Post" },
