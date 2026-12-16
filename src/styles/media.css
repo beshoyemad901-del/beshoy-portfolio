@@ -1067,15 +1067,40 @@
     gap: 14px;
   }
 
-  /* The rail owns the screen on a phone: full width, one piece and a peek of
-     the next, the phone mock out of the way. */
+  /* The rail still owns the width on a phone; the rolling mock sits above it,
+     compact, with its caption beside it. */
   .visuals-body {
     grid-template-columns: 1fr;
     padding-left: 0;
+    gap: 14px;
   }
 
   .visuals-side {
-    display: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding-inline: var(--pad);
+  }
+
+  .visuals-side .phone {
+    flex: 0 0 auto;
+    width: 116px;
+    max-width: 116px;
+    padding: 5px;
+    border-radius: 22px;
+  }
+
+  .visuals-caption {
+    gap: 3px;
+  }
+
+  .visuals-caption strong {
+    font-size: 15px;
+  }
+
+  .visuals-caption span {
+    font-size: 10.5px;
   }
 
   .rail {
