@@ -4,7 +4,7 @@ import { Reveal, SplitText, useEscape, useScrollLock, useTilt } from '../lib/mot
 import { ArrowRight, CloseMark } from './Marks';
 
 function CaseCard({ item, index, wide, onOpen }: { item: CaseStudy; index: number; wide: boolean; onOpen: () => void }) {
-  const tilt = useTilt<HTMLButtonElement>(4, 7);
+  const tilt = useTilt<HTMLButtonElement>(4, 16);
 
   return (
     <button

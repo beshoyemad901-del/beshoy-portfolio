@@ -418,7 +418,7 @@
 .case-plate--flip {
   padding: 0;
   transform-style: preserve-3d;
-  transition: transform 1150ms cubic-bezier(0.24, 0.72, 0.22, 1);
+  transition: transform 500ms cubic-bezier(0.24, 0.72, 0.22, 1);
 }
 
 .case-plate-face {
@@ -520,7 +520,7 @@
   display: block;
   transform-origin: top center;
   backface-visibility: hidden;
-  transition: transform 1150ms cubic-bezier(0.24, 0.72, 0.22, 1);
+  transition: transform 500ms cubic-bezier(0.24, 0.72, 0.22, 1);
 }
 
 .case-page--back {
@@ -542,19 +542,19 @@
   .case:hover .case-page--front,
   .case:focus-visible .case-page--front {
     transform: rotateX(98deg);
-    transition-delay: 200ms;
+    transition-delay: 90ms;
   }
 
   .case:hover .case-page--back,
   .case:focus-visible .case-page--back {
     transform: rotateX(0deg);
-    transition-delay: 340ms;
+    transition-delay: 160ms;
   }
 
   .case:hover .case-plate--flip,
   .case:focus-visible .case-plate--flip {
     transform: translateY(-2px) rotateX(180deg);
-    transition-delay: 200ms;
+    transition-delay: 90ms;
   }
 }
 

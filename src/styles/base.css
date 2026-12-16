@@ -242,7 +242,7 @@ a {
 .split-in {
   display: inline-block;
   transform: translateY(110%) rotate(2deg);
-  transition: transform 1000ms var(--ease-out) calc(var(--i) * 55ms + var(--d, 0ms));
+  transition: transform 900ms var(--ease-out) calc(var(--i) * 120ms + var(--d, 0ms));
 }
 
 .is-in .split-in,
@@ -630,7 +630,13 @@ a {
   opacity: 0;
   transform: translateY(0.62em) rotate(4deg);
   animation: letter-in 1000ms var(--ease-out) forwards;
-  animation-delay: calc(var(--i) * 52ms + 260ms);
+  animation-delay: calc(var(--i) * 52ms + 120ms);
+  animation-play-state: paused;
+}
+
+/* The name comes up once the ident has finished, not behind it. */
+html.is-ready .hero-letter {
+  animation-play-state: running;
 }
 
 @keyframes letter-in {

@@ -107,11 +107,39 @@ export function Reveal({ children, delay = 0, variant = 'up', className = '', as
  */
 export function SplitText({ text }: { text: string }) {
   const words = text.split(/\s+/).filter(Boolean);
+  const root = React.useRef<HTMLSpanElement | null>(null);
+  const [lineOf, setLineOf] = React.useState<number[] | null>(null);
+
+  // Words that share a line share one delay, so the heading rises line by line.
+  React.useLayoutEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    const measure = () => {
+      const items = Array.from(node.querySelectorAll('.split-w')) as HTMLElement[];
+      const tops: number[] = [];
+      const next = items.map((item) => {
+        const top = Math.round(item.offsetTop);
+        let line = tops.indexOf(top);
+        if (line === -1) {
+          tops.push(top);
+          line = tops.length - 1;
+        }
+        return line;
+      });
+      setLineOf((current) =>
+        current && current.length === next.length && current.every((value, i) => value === next[i]) ? current : next,
+      );
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [text]);
+
   return (
-    <span className="split">
+    <span className="split" ref={root}>
       {words.map((word, index) => (
         <span className="split-w" key={`${word}-${index}`}>
-          <span className="split-in" style={{ ['--i' as string]: index }}>
+          <span className="split-in" style={{ ['--i' as string]: lineOf?.[index] ?? index }}>
             {word}
           </span>
         </span>

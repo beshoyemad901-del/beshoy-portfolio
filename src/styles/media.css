@@ -76,7 +76,7 @@
 
 .visuals-body {
   display: grid;
-  grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
+  grid-template-columns: minmax(230px, 330px) minmax(0, 1fr);
   gap: clamp(20px, 3vw, 40px);
   align-items: center;
   width: 100%;
@@ -103,14 +103,14 @@
 
 .visuals-caption strong {
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
 
 .visuals-caption span {
   opacity: 0.55;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
 }
 
@@ -118,7 +118,7 @@
 
 .phone {
   width: 100%;
-  max-width: 240px;
+  max-width: 320px;
   padding: 7px;
   border-radius: 30px;
   background: #070b16;
@@ -1021,7 +1021,7 @@
   }
 
   .phone {
-    max-width: 23vh;
+    max-width: 30vh;
   }
 
   .tile {
@@ -1035,7 +1035,7 @@
 
 @media (max-width: 1080px) {
   .visuals-body {
-    grid-template-columns: minmax(150px, 196px) minmax(0, 1fr);
+    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
   }
 
   .masonry {

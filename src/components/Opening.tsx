@@ -15,6 +15,11 @@ export function Opening() {
 
   useScrollLock(phase !== 'done');
 
+  // The hero waits for the set to finish before its name comes up, letter by letter.
+  React.useEffect(() => {
+    if (phase === 'done') document.documentElement.classList.add('is-ready');
+  }, [phase]);
+
   React.useEffect(() => {
     if (phase === 'done') return;
     const timers: number[] = [];

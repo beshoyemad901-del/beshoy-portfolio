@@ -424,7 +424,7 @@ export function Visuals() {
         }
       }
       const speed = g.calm ? 0 : g.active ? g.vel : g.inertia;
-      const target = Math.max(-5, Math.min(5, speed * 3.2));
+      const target = Math.max(-10, Math.min(10, speed * 6.5));
       g.skew += (target - g.skew) * 0.22;
       strip.style.transform = Math.abs(g.skew) < 0.04 ? '' : `skewX(${g.skew.toFixed(2)}deg)`;
       if (g.active || Math.abs(g.inertia) > 0.04 || Math.abs(g.skew) > 0.04) {
