@@ -8,6 +8,7 @@ type Mode = 'rail' | 'grid';
 /* ------------------------------------------------------------------- phone */
 
 const SLIDE_MS = 700;
+const HOLD_MS = 2600;
 const STRIP_WINDOW = 3;
 
 /**
@@ -19,25 +20,45 @@ const STRIP_WINDOW = 3;
  * frames sit in the DOM at a time, and a one-step move rolls like a film strip
  * while a jump lands straight on the piece.
  */
-function Phone({ active, total }: { active: number; total: number }) {
-  const [index, setIndex] = React.useState(active);
+function Phone({ total, onIndex }: { total: number; onIndex?: (index: number) => void }) {
+  const root = React.useRef<HTMLDivElement | null>(null);
+  const [index, setIndex] = React.useState(0);
   const [sliding, setSliding] = React.useState(false);
+  const [inView, setInView] = React.useState(true);
 
   React.useEffect(() => {
-    if (active === index) return;
-    const step = (active - index + total) % total;
-    if (step !== 1) {
-      setSliding(false);
-      setIndex(active);
-      return;
-    }
-    setSliding(true);
+    const node = root.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries.some((entry) => entry.isIntersecting)),
+      { threshold: 0.2 },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
+  // One frame turns, then the strip resets under the piece that arrived.
+  React.useEffect(() => {
+    if (!sliding) return;
     const timer = window.setTimeout(() => {
-      setIndex(active);
+      setIndex((current) => (current + 1) % total);
       setSliding(false);
     }, SLIDE_MS);
     return () => window.clearTimeout(timer);
-  }, [active, index, total]);
+  }, [sliding, total]);
+
+  // Its own clock: the rail neither drives the roll nor stops it.
+  React.useEffect(() => {
+    if (!inView || sliding || reduced()) return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) setSliding(true);
+    }, HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, [inView, sliding, index]);
+
+  React.useEffect(() => {
+    onIndex?.(index);
+  }, [index, onIndex]);
 
   React.useEffect(() => {
     for (let i = 1; i <= STRIP_WINDOW; i += 1) {
@@ -53,7 +74,7 @@ function Phone({ active, total }: { active: number; total: number }) {
   const frames = Array.from({ length: Math.min(STRIP_WINDOW, total) }, (_, i) => designs[(index + i) % total]);
 
   return (
-    <div className="phone" aria-hidden="true">
+    <div className="phone" aria-hidden="true" ref={root}>
       <div className="phone-screen">
         <div className="phone-status">
           <span>9:41</span>
@@ -236,6 +257,7 @@ function Lightbox({
 export function Visuals() {
   const [mode, setMode] = React.useState<Mode>('rail');
   const [active, setActive] = React.useState(0);
+  const [shown, setShown] = React.useState(0);
   const [progress, setProgress] = React.useState(0);
   const [atStart, setAtStart] = React.useState(true);
   const [atEnd, setAtEnd] = React.useState(false);
@@ -601,7 +623,13 @@ export function Visuals() {
           <>
             <div className="visuals-body">
               <div className="visuals-side">
-                <Phone active={active} total={designs.length} />
+                <Phone total={designs.length} onIndex={setShown} />
+                <p className="visuals-caption">
+                  <strong dir="auto">{designs[shown].brand}</strong>
+                  <span>
+                    {designs[shown].goal} · {designs[shown].format}
+                  </span>
+                </p>
               </div>
 
               <div
