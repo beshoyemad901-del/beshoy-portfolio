@@ -118,7 +118,7 @@
 
 .phone {
   width: 100%;
-  max-width: 320px;
+  max-width: min(320px, 36vh);
   padding: 7px;
   border-radius: 30px;
   background: #070b16;
@@ -1021,7 +1021,7 @@
   }
 
   .phone {
-    max-width: 30vh;
+    max-width: 29vh;
   }
 
   .tile {
