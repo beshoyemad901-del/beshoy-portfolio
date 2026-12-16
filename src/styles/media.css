@@ -1129,6 +1129,8 @@
     left: 9%;
     top: 6%;
     font-size: 13px;
+    --wx: 78px;
+    --bob: 12px;
   }
 
   .hero-where {
@@ -1226,9 +1228,24 @@
   .reveal,
   .split-in,
   .hero-letter,
-  .hero-bubble {
+  .hero-bubble,
+  .hero-field-word {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
+  }
+
+  /* The bulb rests lit rather than faint: the cycle would otherwise land on its
+     dimmed frame once the global rule collapses it. */
+  .hero-bulb-filament {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .hero-bulb-halo {
+    opacity: 0.9 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   .grain {

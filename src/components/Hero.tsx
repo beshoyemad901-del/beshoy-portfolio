@@ -4,8 +4,9 @@ import { reduced, useCountUp, useMagnetic, useParallax, useScramble } from '../l
 import { ArrowDown, WhatsAppMark } from './Marks';
 
 /**
- * The hero's backdrop: a slow field of thought bubbles, the word "creative" and
- * one line-drawn bulb that warms up. Pure CSS transforms, nothing to script.
+ * The hero's backdrop: a field of thought bubbles that drift across the hero, the
+ * word "creative" wandering on its own path and one line-drawn bulb that slowly
+ * warms up and dims again. Pure CSS transforms, nothing to script.
  */
 type Bubble = {
   x: string;
@@ -19,24 +20,24 @@ type Bubble = {
 };
 
 const FIELD: Bubble[] = [
-  { x: '7%', y: '16%', size: 9, tone: 'dot', dur: 46, delay: 8, rise: 24, sway: 9 },
-  { x: '17%', y: '31%', size: 22, tone: 'thought', dur: 62, delay: 21, rise: 30, sway: 12 },
-  { x: '12%', y: '58%', size: 5, tone: 'dot', dur: 38, delay: 3, rise: 18, sway: 7 },
-  { x: '23%', y: '74%', size: 13, tone: 'orange', dur: 54, delay: 30, rise: 26, sway: 10 },
-  { x: '31%', y: '13%', size: 7, tone: 'dot', dur: 42, delay: 12, rise: 20, sway: 6 },
-  { x: '38%', y: '46%', size: 4, tone: 'dot', dur: 34, delay: 18, rise: 15, sway: 5 },
-  { x: '45%', y: '22%', size: 18, tone: 'ring', dur: 68, delay: 26, rise: 32, sway: 14 },
-  { x: '52%', y: '63%', size: 8, tone: 'dot', dur: 40, delay: 5, rise: 22, sway: 8 },
-  { x: '58%', y: '34%', size: 11, tone: 'fill', dur: 58, delay: 33, rise: 24, sway: 11 },
-  { x: '64%', y: '76%', size: 6, tone: 'dot', dur: 44, delay: 9, rise: 19, sway: 7 },
-  { x: '71%', y: '17%', size: 24, tone: 'thought', dur: 72, delay: 40, rise: 34, sway: 15 },
-  { x: '76%', y: '52%', size: 9, tone: 'orange', dur: 50, delay: 14, rise: 23, sway: 9 },
-  { x: '83%', y: '28%', size: 5, tone: 'dot', dur: 36, delay: 22, rise: 16, sway: 6 },
-  { x: '88%', y: '68%', size: 15, tone: 'ring', dur: 64, delay: 7, rise: 28, sway: 12 },
-  { x: '93%', y: '40%', size: 7, tone: 'dot', dur: 48, delay: 27, rise: 21, sway: 8 },
-  { x: '35%', y: '86%', size: 10, tone: 'fill', dur: 56, delay: 36, rise: 25, sway: 10 },
-  { x: '67%', y: '90%', size: 5, tone: 'dot', dur: 39, delay: 11, rise: 17, sway: 6 },
-  { x: '4%', y: '84%', size: 12, tone: 'orange', dur: 60, delay: 24, rise: 27, sway: 11 },
+  { x: '7%', y: '16%', size: 9, tone: 'dot', dur: 14, delay: 9, rise: 110, sway: 52 },
+  { x: '17%', y: '31%', size: 22, tone: 'thought', dur: 17, delay: 12, rise: 96, sway: -44 },
+  { x: '12%', y: '58%', size: 5, tone: 'dot', dur: 11, delay: 3, rise: 132, sway: 38 },
+  { x: '23%', y: '74%', size: 13, tone: 'orange', dur: 15, delay: 7, rise: 104, sway: -58 },
+  { x: '31%', y: '13%', size: 7, tone: 'dot', dur: 12, delay: 5, rise: 88, sway: 46 },
+  { x: '38%', y: '46%', size: 4, tone: 'dot', dur: 10, delay: 2, rise: 126, sway: -36 },
+  { x: '45%', y: '22%', size: 18, tone: 'ring', dur: 18, delay: 14, rise: 112, sway: 64 },
+  { x: '52%', y: '63%', size: 8, tone: 'dot', dur: 13, delay: 6, rise: 96, sway: -48 },
+  { x: '58%', y: '34%', size: 11, tone: 'fill', dur: 16, delay: 11, rise: 120, sway: 42 },
+  { x: '64%', y: '76%', size: 6, tone: 'dot', dur: 12, delay: 4, rise: 84, sway: -40 },
+  { x: '71%', y: '17%', size: 24, tone: 'thought', dur: 18, delay: 15, rise: 100, sway: 56 },
+  { x: '76%', y: '52%', size: 9, tone: 'orange', dur: 14, delay: 8, rise: 136, sway: -62 },
+  { x: '83%', y: '28%', size: 5, tone: 'dot', dur: 11, delay: 1, rise: 92, sway: 44 },
+  { x: '88%', y: '68%', size: 15, tone: 'ring', dur: 17, delay: 13, rise: 118, sway: -52 },
+  { x: '93%', y: '40%', size: 7, tone: 'dot', dur: 13, delay: 9, rise: 104, sway: 36 },
+  { x: '35%', y: '86%', size: 10, tone: 'fill', dur: 15, delay: 10, rise: 128, sway: -46 },
+  { x: '67%', y: '90%', size: 5, tone: 'dot', dur: 12, delay: 3, rise: 80, sway: 50 },
+  { x: '4%', y: '84%', size: 12, tone: 'orange', dur: 16, delay: 6, rise: 114, sway: -42 },
 ];
 
 const numberText = (value: number, decimals?: number) =>

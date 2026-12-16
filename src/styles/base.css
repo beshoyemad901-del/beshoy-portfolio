@@ -513,9 +513,10 @@ a {
   overflow: hidden;
 }
 
-/* The hero backdrop: a slow field of thought bubbles, the word "creative" and
-   one line-drawn bulb that warms up after two seconds. The layer sits under the
-   text scrim (z-index 0, the scrim is 1, the copy is 2), so it never competes. */
+/* The hero backdrop: a field of thought bubbles drifting across the hero, the word
+   "creative" wandering on a long path of its own, and one line-drawn bulb that warms
+   up and dims on a slow cycle. The layer sits under the text scrim (z-index 0, the
+   scrim is 1, the copy is 2), so it never competes with the copy. */
 .hero-field {
   position: absolute;
   inset: 0;
@@ -583,12 +584,12 @@ a {
   line-height: 1.2;
   letter-spacing: 0.01em;
   color: var(--accent);
-  opacity: 0.95;
-  --dur: 58s;
-  --delay: -14s;
-  --rise: 30px;
-  --sway: -16px;
-  animation: field-drift var(--dur) ease-in-out infinite;
+  opacity: 0.88;
+  --dur: 20s;
+  --delay: -6s;
+  --wx: 210px;
+  --bob: 18px;
+  animation: word-path var(--dur) ease-in-out infinite;
   animation-delay: var(--delay);
 }
 
@@ -599,10 +600,10 @@ a {
   width: clamp(52px, 4.8vw, 68px);
   aspect-ratio: 1;
   color: rgba(243, 236, 226, 0.82);
-  --dur: 64s;
-  --delay: -34s;
-  --rise: 20px;
-  --sway: 10px;
+  --dur: 26s;
+  --delay: -12s;
+  --rise: 64px;
+  --sway: 34px;
   animation: field-drift var(--dur) ease-in-out infinite;
   animation-delay: var(--delay);
 }
@@ -616,11 +617,12 @@ a {
 }
 
 /* Base state is the lit bulb, so a reduced-motion device gets it already warm.
-   The animation starts it faint and warms it once, then holds. */
+   For everyone else it runs one slow cycle: faint, warm over 2s, hold 2.5s,
+   dim back over 1.5s, then rest faint for the rest of the 8s loop. */
 .hero-bulb-filament {
   stroke: var(--accent);
   opacity: 1;
-  animation: filament-warm 1800ms ease-out 2000ms both;
+  animation: bulb-cycle 8s ease-in-out infinite;
 }
 
 .hero-bulb-halo {
@@ -634,39 +636,84 @@ a {
     rgba(228, 87, 46, 0) 72%
   );
   opacity: 0.9;
-  animation: halo-in 2200ms ease-out 2000ms both;
+  animation: halo-cycle 8s ease-in-out infinite;
   pointer-events: none;
 }
 
+/* A closed loop, so nothing jumps when it repeats: the bubble rises and slides
+   sideways, then comes back down to where it started. */
 @keyframes field-drift {
   0% {
     transform: translate3d(0, 0, 0);
   }
-  58% {
-    transform: translate3d(var(--sway, 8px), calc(var(--rise, 22px) * -1), 0);
+  30% {
+    transform: translate3d(calc(var(--sway, 44px) * 0.55), calc(var(--rise, 100px) * -0.42), 0);
+  }
+  65% {
+    transform: translate3d(var(--sway, 44px), calc(var(--rise, 100px) * -1), 0);
   }
   100% {
     transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes filament-warm {
-  from {
-    opacity: 0.16;
+/* The word travels a few hundred pixels across the hero and back, with a bob. */
+@keyframes word-path {
+  0% {
+    transform: translate3d(0, 0, 0);
   }
-  to {
-    opacity: 1;
+  30% {
+    transform: translate3d(calc(var(--wx, 210px) * -0.5), calc(var(--bob, 18px) * -0.7), 0);
+  }
+  60% {
+    transform: translate3d(calc(var(--wx, 210px) * -1), calc(var(--bob, 18px) * 0.6), 0);
+  }
+  85% {
+    transform: translate3d(calc(var(--wx, 210px) * -0.4), calc(var(--bob, 18px) * 0.9), 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes halo-in {
-  from {
-    opacity: 0;
-    transform: scale(0.88);
+@keyframes bulb-cycle {
+  0% {
+    opacity: 0.14;
   }
-  to {
+  25% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0.14;
+  }
+}
+
+@keyframes halo-cycle {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  25% {
     opacity: 0.9;
     transform: scale(1);
+  }
+  56% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
   }
 }
 
