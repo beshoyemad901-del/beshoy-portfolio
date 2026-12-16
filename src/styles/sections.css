@@ -694,24 +694,43 @@
   object-fit: cover;
 }
 
-/* Whole artwork on show: the poster sits inside a cream mount instead of being cropped. */
+/* Artwork backs: reserved navy bands top and bottom, so neither the flip button
+   nor the design label is ever drawn over the poster itself. */
+.hook-back.is-art .hook-art {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  bottom: 42px;
+  left: 0;
+  display: block;
+}
+
+.hook-back.is-art .hook-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hook-back.is-art .hook-design {
+  bottom: 0;
+  padding: 9px 14px;
+  background: var(--hook-mount, var(--navy));
+}
+
+.hook-back.is-art .hook-back-btn {
+  top: 9px;
+  bottom: auto;
+}
+
+/* Whole artwork on show: letterbox in the design's own navy instead of cropping. */
 .hook-back.is-contain {
   background: var(--hook-mount, var(--navy));
 }
 
-.hook-back.is-contain img {
+.hook-back.is-contain .hook-art img {
   object-fit: contain;
-  padding: 26px 0 30px;
-}
-
-.hook-back.is-contain .hook-design {
-  background: transparent;
-}
-
-/* Keep the back button clear of the design label on artwork backs. */
-.hook-back.is-art .hook-back-btn {
-  top: 14px;
-  bottom: auto;
 }
 
 .hook-design {

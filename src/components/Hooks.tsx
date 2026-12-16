@@ -74,7 +74,9 @@ function HookCard({ hook, index }: { hook: Hook; index: number }) {
         >
           {hook.src ? (
             <>
-              <img src={hook.src} alt={hook.alt} loading="lazy" />
+              <span className="hook-art">
+                <img src={hook.src} alt={hook.alt} loading="lazy" />
+              </span>
               {hook.design && <span className="hook-design">{hook.design}</span>}
             </>
           ) : (
