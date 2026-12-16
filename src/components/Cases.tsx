@@ -4,7 +4,7 @@ import { Reveal, SplitText, useEscape, useScrollLock, useTilt } from '../lib/mot
 import { ArrowRight, CloseMark } from './Marks';
 
 function CaseCard({ item, index, wide, onOpen }: { item: CaseStudy; index: number; wide: boolean; onOpen: () => void }) {
-  const tilt = useTilt<HTMLButtonElement>(4);
+  const tilt = useTilt<HTMLButtonElement>(4, 7);
 
   return (
     <button
@@ -25,7 +25,15 @@ function CaseCard({ item, index, wide, onOpen }: { item: CaseStudy; index: numbe
       <span className="case-body">
         <span className="case-kind">{item.kind}</span>
         <span className="case-brand">{item.brand}</span>
-        <span className="case-line">{item.line}</span>
+        {/* On hover the brief turns over like a page and shows the strategy that answered it. */}
+        <span className="case-flip">
+          <span className="case-page case-page--front">
+            <span className="case-line">{item.line}</span>
+          </span>
+          <span className="case-page case-page--back" aria-hidden="true">
+            <span className="case-line">{item.did[0]}</span>
+          </span>
+        </span>
         <span className="case-open">
           Read the case
           <ArrowRight size={15} />

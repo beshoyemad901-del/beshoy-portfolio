@@ -109,19 +109,51 @@ type Origin = { left: number; top: number; width: number; height: number };
 function Lightbox({
   index,
   origin,
+  rectFor,
   onClose,
   onStep,
 }: {
   index: number;
   origin: Origin | null;
+  rectFor: (index: number) => Origin | null;
   onClose: () => void;
   onStep: (direction: 1 | -1) => void;
 }) {
   const image = React.useRef<HTMLImageElement | null>(null);
+  const leaving = React.useRef(false);
+  const [closing, setClosing] = React.useState(false);
   const design = designs[index];
 
   useScrollLock(true);
-  useEscape(onClose);
+
+  // Closing runs the open move backwards: the piece shrinks back onto its tile.
+  const requestClose = React.useCallback(() => {
+    if (leaving.current) return;
+    const node = image.current;
+    const target = rectFor(index);
+    if (!node || !target || reduced()) {
+      leaving.current = true;
+      onClose();
+      return;
+    }
+    const box = node.getBoundingClientRect();
+    if (!box.width || !box.height) {
+      leaving.current = true;
+      onClose();
+      return;
+    }
+    leaving.current = true;
+    setClosing(true);
+    const dx = target.left + target.width / 2 - (box.left + box.width / 2);
+    const dy = target.top + target.height / 2 - (box.top + box.height / 2);
+    const scale = target.width / box.width;
+    node.style.transition = 'transform 470ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease 150ms';
+    node.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+    node.style.opacity = '0.1';
+    window.setTimeout(onClose, 430);
+  }, [index, rectFor, onClose]);
+
+  useEscape(requestClose);
 
   // FLIP: the piece starts at the tile the visitor clicked and settles into place.
   React.useLayoutEffect(() => {
@@ -155,8 +187,13 @@ function Lightbox({
   }, [onStep]);
 
   return (
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${design.brand}, ${design.goal}`}>
-      <button type="button" className="overlay-scrim" onClick={onClose} aria-label="Close the piece" />
+    <div
+      className={`lightbox${closing ? ' is-closing' : ''}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${design.brand}, ${design.goal}`}
+    >
+      <button type="button" className="overlay-scrim" onClick={requestClose} aria-label="Close the piece" />
 
       <div className="lightbox-stage">
         <img ref={image} src={design.src} alt={design.alt} />
@@ -176,7 +213,7 @@ function Lightbox({
           <button type="button" className="arrow" onClick={() => onStep(1)} aria-label="Next piece">
             <ArrowRight />
           </button>
-          <button type="button" className="close-btn" onClick={onClose} aria-label="Close">
+          <button type="button" className="close-btn" onClick={requestClose} aria-label="Close">
             <CloseMark />
           </button>
         </div>
@@ -203,13 +240,49 @@ export function Visuals() {
   const [atStart, setAtStart] = React.useState(true);
   const [atEnd, setAtEnd] = React.useState(false);
   const [dragging, setDragging] = React.useState(false);
+  const [gliding, setGliding] = React.useState(false);
   const [lightbox, setLightbox] = React.useState<{ index: number; origin: Origin | null } | null>(null);
 
   const rail = React.useRef<HTMLDivElement | null>(null);
   const viewport = React.useRef<HTMLDivElement | null>(null);
+  const section = React.useRef<HTMLElement | null>(null);
   const activeRef = React.useRef(0);
-  const drag = React.useRef({ x: 0, left: 0, moved: false });
   const swallow = React.useRef(false);
+
+  /** Where a piece sits on screen right now, so the full-screen view can grow out of it. */
+  const rectFor = React.useCallback((index: number): Origin | null => {
+    const root = section.current;
+    if (!root) return null;
+    const nodes = root.querySelectorAll<HTMLElement>('.tile, .masonry-item');
+    const node = nodes[index];
+    if (!node) return null;
+    const box = node.getBoundingClientRect();
+    if (!box.width || !box.height) return null;
+    return { left: box.left, top: box.top, width: box.width, height: box.height };
+  }, []);
+
+  /**
+   * The drag: the strip leans into the direction it is moving, and it keeps
+   * going after the finger or the mouse lets go, slowing down and settling on
+   * the nearest piece. Touch and mouse share the same path, so the rail feels
+   * the same on a phone as it does on a laptop. Reduced motion gets none of it.
+   */
+  const glide = React.useRef({
+    active: false,
+    pending: false,
+    pointerId: -1,
+    x: 0,
+    y: 0,
+    left: 0,
+    moved: false,
+    lastX: 0,
+    lastT: 0,
+    vel: 0,
+    inertia: 0,
+    skew: 0,
+    calm: false,
+    raf: 0,
+  });
 
   const read = React.useCallback(() => {
     const node = viewport.current;
@@ -285,37 +358,154 @@ export function Visuals() {
     return () => node.removeEventListener('wheel', onWheel);
   }, [mode]);
 
-  // Mouse drag. Touch and pen already scroll a scroller on their own.
+  // Drag, momentum and the lean of the strip. Touch and mouse go through the
+  // same pointer path, so a phone flick and a mouse flick feel alike.
   React.useEffect(() => {
-    if (!dragging) return;
-    const move = (event: PointerEvent) => {
-      const node = viewport.current;
-      if (!node) return;
-      const dx = event.clientX - drag.current.x;
-      if (Math.abs(dx) > 5) drag.current.moved = true;
-      node.scrollLeft = drag.current.left - dx;
-    };
-    const stop = () => {
-      setDragging(false);
-      if (drag.current.moved) swallow.current = true;
-    };
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', stop);
-    window.addEventListener('pointercancel', stop);
-    return () => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', stop);
-      window.removeEventListener('pointercancel', stop);
-    };
-  }, [dragging]);
-
-  const startDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (mode !== 'rail') return;
     const node = viewport.current;
-    if (!node || event.pointerType === 'touch' || event.button !== 0) return;
-    swallow.current = false;
-    drag.current = { x: event.clientX, left: node.scrollLeft, moved: false };
-    setDragging(true);
-  };
+    const strip = rail.current;
+    if (!node || !strip) return;
+    const g = glide.current;
+
+    // Let the rail come to rest on a piece instead of between two of them.
+    const settle = () => {
+      const tiles = Array.from(strip.children) as HTMLElement[];
+      if (!tiles.length) return;
+      let target = tiles[0];
+      let best = Infinity;
+      for (const tile of tiles) {
+        const gap = Math.abs(tile.offsetLeft - node.scrollLeft);
+        if (gap < best) {
+          best = gap;
+          target = tile;
+        }
+      }
+      const max = node.scrollWidth - node.clientWidth;
+      node.scrollTo({ left: Math.max(0, Math.min(max, target.offsetLeft)), behavior: g.calm ? 'auto' : 'smooth' });
+      window.setTimeout(() => setGliding(false), 380);
+    };
+
+    const paint = () => {
+      g.raf = 0;
+      if (!g.active && Math.abs(g.inertia) > 0.04) {
+        const max = node.scrollWidth - node.clientWidth;
+        let left = node.scrollLeft + g.inertia * 16.7;
+        if (left <= 0 || left >= max) {
+          left = Math.max(0, Math.min(max, left));
+          g.inertia = 0;
+        }
+        node.scrollLeft = left;
+        g.inertia *= 0.945;
+        if (Math.abs(g.inertia) <= 0.04) {
+          g.inertia = 0;
+          settle();
+        }
+      }
+      const speed = g.calm ? 0 : g.active ? g.vel : g.inertia;
+      const target = Math.max(-5, Math.min(5, speed * 3.2));
+      g.skew += (target - g.skew) * 0.22;
+      strip.style.transform = Math.abs(g.skew) < 0.04 ? '' : `skewX(${g.skew.toFixed(2)}deg)`;
+      if (g.active || Math.abs(g.inertia) > 0.04 || Math.abs(g.skew) > 0.04) {
+        g.raf = requestAnimationFrame(paint);
+      } else {
+        strip.style.transform = '';
+      }
+    };
+
+    const kick = () => {
+      if (!g.raf) g.raf = requestAnimationFrame(paint);
+    };
+
+    const down = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      // Reduced motion keeps the drag itself and drops the lean and the glide.
+      g.calm = reduced();
+      g.pending = true;
+      g.active = false;
+      g.moved = false;
+      g.pointerId = event.pointerId;
+      g.x = event.clientX;
+      g.y = event.clientY;
+      g.left = node.scrollLeft;
+      g.lastX = event.clientX;
+      g.lastT = performance.now();
+      g.vel = 0;
+      g.inertia = 0;
+      swallow.current = false;
+    };
+
+    const move = (event: PointerEvent) => {
+      if (!g.pending || event.pointerId !== g.pointerId) return;
+      const dx = event.clientX - g.x;
+      const dy = event.clientY - g.y;
+      if (!g.active) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        // A vertical gesture is the page scrolling, not the rail.
+        if (Math.abs(dy) > Math.abs(dx)) {
+          g.pending = false;
+          return;
+        }
+        g.active = true;
+        setDragging(true);
+        setGliding(true);
+        try {
+          node.setPointerCapture(event.pointerId);
+        } catch {
+          /* the pointer is already gone */
+        }
+      }
+      if (event.cancelable) event.preventDefault();
+      if (Math.abs(dx) > 6) g.moved = true;
+      node.scrollLeft = g.left - dx;
+      if (g.calm) {
+        kick();
+        return;
+      }
+      const now = performance.now();
+      // Pointer events can land in the same millisecond, so keep a floor on dt
+      // and a ceiling on the throw: a flick reads as a flick, not a jump.
+      const dt = Math.max(1, now - g.lastT);
+      const step = Math.max(-6, Math.min(6, -(event.clientX - g.lastX) / dt));
+      g.vel = g.vel * 0.55 + step * 0.45;
+      g.lastX = event.clientX;
+      g.lastT = now;
+      kick();
+    };
+
+    const up = (event: PointerEvent) => {
+      if (event.pointerId !== g.pointerId) return;
+      g.pending = false;
+      if (!g.active) return;
+      g.active = false;
+      setDragging(false);
+      swallow.current = g.moved;
+      // A touch drag never fires a click, so clear the guard on its own.
+      if (g.moved) {
+        window.setTimeout(() => {
+          swallow.current = false;
+        }, 400);
+      }
+      g.inertia = !g.calm && g.moved && Math.abs(g.vel) > 0.05 ? g.vel : 0;
+      if (g.inertia) kick();
+      else settle();
+    };
+
+    node.addEventListener('pointerdown', down);
+    node.addEventListener('pointermove', move, { passive: false });
+    node.addEventListener('pointerup', up);
+    node.addEventListener('pointercancel', up);
+    return () => {
+      node.removeEventListener('pointerdown', down);
+      node.removeEventListener('pointermove', move);
+      node.removeEventListener('pointerup', up);
+      node.removeEventListener('pointercancel', up);
+      if (g.raf) cancelAnimationFrame(g.raf);
+      g.raf = 0;
+      g.active = false;
+      g.pending = false;
+      strip.style.transform = '';
+    };
+  }, [mode]);
 
   const centre = (index: number) => {
     const node = viewport.current;
@@ -366,6 +556,7 @@ export function Visuals() {
 
   return (
     <section
+      ref={section}
       className={`band band--navy visuals${mode === 'grid' ? ' is-grid' : ''}`}
       id="work"
       aria-labelledby="visuals-title"
@@ -414,7 +605,7 @@ export function Visuals() {
               </div>
 
               <div
-                className={`rail-viewport${dragging ? ' is-dragging' : ''}`}
+                className={`rail-viewport${dragging ? ' is-dragging' : ''}${gliding ? ' is-gliding' : ''}`}
                 ref={viewport}
                 tabIndex={0}
                 role="region"
@@ -424,7 +615,6 @@ export function Visuals() {
                 <div
                   className={`rail${dragging ? ' is-dragging' : ''}`}
                   ref={rail}
-                  onPointerDown={startDrag}
                   onClickCapture={(event) => {
                     if (!swallow.current) return;
                     swallow.current = false;
@@ -499,6 +689,7 @@ export function Visuals() {
         <Lightbox
           index={lightbox.index}
           origin={lightbox.origin}
+          rectFor={rectFor}
           onClose={close}
           onStep={step}
         />

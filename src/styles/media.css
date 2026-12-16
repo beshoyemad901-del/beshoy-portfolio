@@ -331,6 +331,8 @@
   -ms-overflow-style: none;
   cursor: grab;
   overscroll-behavior-x: contain;
+  /* The rail takes the sideways gesture itself; the page keeps the vertical one. */
+  touch-action: pan-y;
 }
 
 .rail-viewport::-webkit-scrollbar {
@@ -342,12 +344,18 @@
   cursor: grabbing;
 }
 
+.rail-viewport.is-gliding {
+  scroll-snap-type: none;
+}
+
 .rail {
   position: relative;
   display: flex;
   gap: clamp(10px, 1.3vw, 20px);
   user-select: none;
   -webkit-user-select: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
 }
 
 .rail img {
@@ -556,6 +564,13 @@
   border-radius: 3px;
   background: rgba(15, 22, 41, 0.72);
   backdrop-filter: blur(10px);
+}
+
+/* On the way out the piece shrinks back to its tile and the furniture steps aside. */
+.lightbox.is-closing .overlay-scrim,
+.lightbox.is-closing .lightbox-bar {
+  opacity: 0;
+  transition: opacity 200ms ease;
 }
 
 .lightbox-meta {

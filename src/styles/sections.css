@@ -361,7 +361,7 @@
   border-radius: 3px;
   overflow: hidden;
   background: rgba(243, 236, 226, 0.02);
-  transition: border-color 420ms var(--ease), transform 500ms var(--ease-out);
+  transition: border-color 420ms var(--ease), transform 260ms var(--ease-out), box-shadow 420ms var(--ease);
   transform-style: preserve-3d;
 }
 
@@ -470,6 +470,51 @@
   font-size: 13.5px;
   line-height: 1.55;
   opacity: 0.64;
+}
+
+/* The brief sits on the front of the page; the strategy that answered it is on the back. */
+.case-flip {
+  position: relative;
+  display: block;
+  min-height: 4.65em;
+  font-size: 13.5px;
+  perspective: 1000px;
+}
+
+.case-page {
+  display: block;
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transition: transform 1150ms cubic-bezier(0.24, 0.72, 0.22, 1);
+}
+
+.case-page--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(-98deg);
+}
+
+.case-page--back .case-line {
+  opacity: 0.82;
+}
+
+/* One page turns, slowly, a beat after the card lifts. Nothing loops. */
+@media (hover: hover) and (pointer: fine) {
+  .case:hover {
+    box-shadow: 0 36px 62px -34px rgba(4, 8, 18, 0.95);
+  }
+
+  .case:hover .case-page--front,
+  .case:focus-visible .case-page--front {
+    transform: rotateX(98deg);
+    transition-delay: 200ms;
+  }
+
+  .case:hover .case-page--back,
+  .case:focus-visible .case-page--back {
+    transform: rotateX(0deg);
+    transition-delay: 340ms;
+  }
 }
 
 .case-open {
@@ -1067,4 +1112,15 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
+}
+
+/* Reduced motion: the card keeps its brief on the front, nothing turns. */
+@media (prefers-reduced-motion: reduce) {
+  .case-page {
+    transition: none;
+  }
+
+  .case-page--back {
+    display: none;
+  }
 }

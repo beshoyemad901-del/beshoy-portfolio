@@ -231,7 +231,7 @@ export function useMagnetic<T extends HTMLElement>(strength = 0.25, max = 10) {
 /* ------------------------------------------------------------------- tilt */
 
 /** A light 3D tilt that follows the pointer across the element. */
-export function useTilt<T extends HTMLElement>(max = 5) {
+export function useTilt<T extends HTMLElement>(max = 5, lift = 0) {
   const ref = React.useRef<T | null>(null);
 
   React.useEffect(() => {
@@ -243,7 +243,8 @@ export function useTilt<T extends HTMLElement>(max = 5) {
       const box = node.getBoundingClientRect();
       const px = (event.clientX - box.left) / box.width - 0.5;
       const py = (event.clientY - box.top) / box.height - 0.5;
-      node.style.transform = `perspective(900px) rotateX(${-py * max}deg) rotateY(${px * max}deg)`;
+      const raise = lift ? ` translateY(${-lift}px)` : '';
+      node.style.transform = `perspective(900px)${raise} rotateX(${-py * max}deg) rotateY(${px * max}deg)`;
     };
     const reset = () => {
       node.style.transform = '';
@@ -256,7 +257,7 @@ export function useTilt<T extends HTMLElement>(max = 5) {
       node.removeEventListener('pointerleave', reset);
       node.style.transform = '';
     };
-  }, [max]);
+  }, [max, lift]);
 
   return ref;
 }
