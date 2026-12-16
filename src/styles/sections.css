@@ -406,8 +406,43 @@
   box-shadow: 0 32px 56px -28px rgba(4, 8, 18, 0.98);
 }
 
-.case:hover .case-plate img {
+.case:hover .case-plate:not(.case-plate--flip) img {
   transform: scale(1.04);
+}
+
+/* A case with a strategy deck: the plate is the front of a page, the deck is the back. */
+.case-media {
+  perspective: 1100px;
+}
+
+.case-plate--flip {
+  padding: 0;
+  transform-style: preserve-3d;
+  transition: transform 1150ms cubic-bezier(0.24, 0.72, 0.22, 1);
+}
+
+.case-plate-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 1.5vw, 16px);
+  border-radius: 2px;
+  background: linear-gradient(166deg, #f8f2e9, #e8dece);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.case-plate-face--back {
+  transform: rotateX(-180deg);
+}
+
+.case-plate-face img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 /* An odd number of cases: the last one runs the full width, plate on the left. */
@@ -514,6 +549,12 @@
   .case:focus-visible .case-page--back {
     transform: rotateX(0deg);
     transition-delay: 340ms;
+  }
+
+  .case:hover .case-plate--flip,
+  .case:focus-visible .case-plate--flip {
+    transform: translateY(-2px) rotateX(180deg);
+    transition-delay: 200ms;
   }
 }
 
@@ -1120,7 +1161,12 @@
     transition: none;
   }
 
-  .case-page--back {
+  .case-page--back,
+  .case-plate-face--back {
     display: none;
+  }
+
+  .case-plate--flip {
+    transition: none;
   }
 }

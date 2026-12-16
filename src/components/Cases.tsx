@@ -17,23 +17,39 @@ function CaseCard({ item, index, wide, onOpen }: { item: CaseStudy; index: numbe
       style={{ ['--i' as string]: index, ['--tint' as string]: item.tint }}
     >
       <span className="case-media">
-        <span className="case-plate">
-          <img src={item.logo} alt={`${item.brand} logo`} loading="lazy" />
-        </span>
+        {item.strategy ? (
+          // This case carries a strategy deck, so the plate turns over to the deck itself.
+          <span className="case-plate case-plate--flip">
+            <span className="case-plate-face case-plate-face--front">
+              <img src={item.logo} alt={`${item.brand} logo`} loading="lazy" />
+            </span>
+            <span className="case-plate-face case-plate-face--back">
+              <img src={item.strategy.pages[0].src} alt={item.strategy.pages[0].alt} loading="lazy" />
+            </span>
+          </span>
+        ) : (
+          <span className="case-plate">
+            <img src={item.logo} alt={`${item.brand} logo`} loading="lazy" />
+          </span>
+        )}
       </span>
 
       <span className="case-body">
         <span className="case-kind">{item.kind}</span>
         <span className="case-brand">{item.brand}</span>
-        {/* On hover the brief turns over like a page and shows the strategy that answered it. */}
-        <span className="case-flip">
-          <span className="case-page case-page--front">
-            <span className="case-line">{item.line}</span>
+        {item.strategy ? (
+          <span className="case-line">{item.line}</span>
+        ) : (
+          /* No deck to show: the brief itself turns over and gives the line that answered it. */
+          <span className="case-flip">
+            <span className="case-page case-page--front">
+              <span className="case-line">{item.line}</span>
+            </span>
+            <span className="case-page case-page--back" aria-hidden="true">
+              <span className="case-line">{item.did[0]}</span>
+            </span>
           </span>
-          <span className="case-page case-page--back" aria-hidden="true">
-            <span className="case-line">{item.did[0]}</span>
-          </span>
-        </span>
+        )}
         <span className="case-open">
           Read the case
           <ArrowRight size={15} />
