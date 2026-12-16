@@ -1121,16 +1121,21 @@
   .hero-bulb {
     left: auto;
     right: 7%;
-    top: 4.4%;
+    top: 7%;
     width: 42px;
+    /* A shorter drift up here, so the bulb never climbs out of the clear strip. */
+    --dur: 22s;
+    --rise: 24px;
+    --sway: 14px;
   }
 
   .hero-field-word {
-    left: 9%;
+    left: 26%;
     top: 6%;
     font-size: 13px;
-    --wx: 78px;
-    --bob: 12px;
+    /* The path starts from where the word sits, so the travel has to stay on screen. */
+    --wx: 52px;
+    --bob: 10px;
   }
 
   .hero-where {
