@@ -32,7 +32,7 @@ export const stats = [
   { value: 2, suffix: '', label: 'Markets, Egypt and Saudi Arabia' },
 ];
 
-export const cycleWords = ['Strategy', 'Copy', 'Calendars', 'Reels', 'Campaigns', 'Media Production', 'Creative Direction'];
+export const cycleWords = ['Calendars', 'Strategy', 'Scripts', 'Media production', 'Creative direction', 'Campaign'];
 
 export const facts = [
   { label: 'Based in', value: 'Cairo, Egypt' },

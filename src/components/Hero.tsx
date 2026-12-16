@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { contact, heroCollage, stats } from '../content/site';
-import { useCountUp, useMagnetic, useParallax } from '../lib/motion';
+import { contact, cycleWords, heroCollage, stats } from '../content/site';
+import { reduced, useCountUp, useMagnetic, useParallax, useScramble } from '../lib/motion';
 import { ArrowDown, WhatsAppMark } from './Marks';
 
 /** How far each collage tile drifts, relative to the others. */
@@ -29,6 +29,7 @@ function Stat({ value, suffix, label, decimals, run }: { value: number; suffix: 
 export function Hero() {
   const section = useParallax<HTMLElement>(1);
   const [ready, setReady] = React.useState(false);
+  const word = useScramble(cycleWords, ready && !reduced());
   const primary = useMagnetic<HTMLAnchorElement>(0.28, 10);
   const secondary = useMagnetic<HTMLAnchorElement>(0.2, 7);
 
@@ -84,6 +85,12 @@ export function Hero() {
             ))}
           </span>
         </h1>
+
+        <p className="hero-cycle">
+          <span className="hero-cycle-label">I work on</span>
+          <span className="hero-cycle-word">{word}</span>
+          <span className="hero-cycle-caret" aria-hidden="true" />
+        </p>
 
         <p className="hero-statement">
           Content marketer. I write the strategy, then make the content that carries it.
