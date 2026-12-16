@@ -12,13 +12,13 @@ const HOLD_MS = 2600;
 const STRIP_WINDOW = 3;
 
 /**
- * The phone in the gallery: its screen shows whichever piece is in the middle of
- * the rail. Every frame is the 4:5 shape of the pieces, so a design fills its
- * frame edge to edge, and the phone's own chrome takes up the rest of the
- * screen. The few pieces that are not 4:5 sit whole over a blurred copy of
- * themselves, so the frame is never empty and nothing is cropped. Only a few
- * frames sit in the DOM at a time, and a one-step move rolls like a film strip
- * while a jump lands straight on the piece.
+ * The strip in the gallery: it shows whichever piece is in the middle of the
+ * rail, framed as a length of film rather than a phone screen. Every frame is
+ * the 4:5 shape of the pieces, so a design fills its frame edge to edge. The few
+ * pieces that are not 4:5 sit whole over a blurred copy of themselves, so the
+ * frame is never empty and nothing is cropped. Only a few frames sit in the DOM
+ * at a time, and a one-step move rolls like the film it is cut from while a jump
+ * lands straight on the piece.
  */
 function Phone({ total, onIndex }: { total: number; onIndex?: (index: number) => void }) {
   const root = React.useRef<HTMLDivElement | null>(null);
@@ -70,31 +70,11 @@ function Phone({ total, onIndex }: { total: number; onIndex?: (index: number) =>
     }
   }, [index, total]);
 
-  const design = designs[index];
   const frames = Array.from({ length: Math.min(STRIP_WINDOW, total) }, (_, i) => designs[(index + i) % total]);
 
   return (
     <div className="phone" aria-hidden="true" ref={root}>
       <div className="phone-screen">
-        <div className="phone-status">
-          <span>9:41</span>
-          <span className="phone-bars">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
-        <div className="phone-bar">
-          <span className="phone-back">‹</span>
-          <span className="phone-title">Posts</span>
-          <span className="phone-more">···</span>
-        </div>
-        <div className="phone-post">
-          <span className="phone-avatar">{design.brand.slice(0, 1)}</span>
-          <span className="phone-handle" dir="auto">{design.brand}</span>
-          <span className="phone-more">···</span>
-        </div>
         <div className="phone-stage">
           <div className={`phone-roll${sliding ? ' is-sliding' : ''}`}>
             {frames.map((frame) => (
@@ -109,15 +89,6 @@ function Phone({ total, onIndex }: { total: number; onIndex?: (index: number) =>
             ))}
           </div>
         </div>
-        <div className="phone-actions">
-          <span>♡</span>
-          <span>◌</span>
-          <span>➤</span>
-        </div>
-        <p className="phone-caption">
-          <strong dir="auto">{design.brand}</strong> {design.goal}
-        </p>
-        <span className="phone-home" />
       </div>
     </div>
   );

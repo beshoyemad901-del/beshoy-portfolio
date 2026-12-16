@@ -114,115 +114,63 @@
   letter-spacing: 0.06em;
 }
 
-/* Phone */
+/* Film strip
+   The gallery's rolling post is framed as a strip of film, not a phone screen.
+   A dark film base carries a sprocket band along the top and bottom edges and
+   the perforation columns of the strip down both sides; the piece itself is the
+   frame, so nothing is cropped and nothing sits inside a phone any more. */
 
 .phone {
+  --film-band: 30px;
+  position: relative;
   width: 100%;
-  max-width: min(320px, 36vh);
-  padding: 7px;
-  border-radius: 30px;
-  background: #070b16;
-  border: 1px solid rgba(243, 236, 226, 0.16);
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  max-width: min(352px, 40vh);
+  padding: var(--film-band) 13px;
+  border-radius: 3px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(243, 236, 226, 0.5) 9px 19px)
+      left 4px top 0 / 5px 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(243, 236, 226, 0.5) 9px 19px)
+      right 4px top 0 / 5px 100% no-repeat,
+    #14110b;
+  box-shadow:
+    0 40px 80px -40px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(243, 236, 226, 0.08);
 }
+
+/* The sprocket holes, one row per edge, sized to stay legible when the strip
+   is drawn small. */
+.phone::before,
+.phone::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--film-band);
+  z-index: 2;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 9px,
+    rgba(243, 236, 226, 0.82) 9px 21px,
+    transparent 21px 30px
+  );
+  background-size: 30px 12px;
+  background-position: center;
+  background-repeat: repeat-x;
+}
+
+.phone::before { top: 0; }
+.phone::after { bottom: 0; }
 
 .phone-screen {
+  position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 24px;
+  border-radius: 2px;
   overflow: hidden;
-  background: #0d1220;
-}
-
-/* The post row keeps the phone's shape honest now that the frame, not the
-   screen, sets the picture's proportions. */
-.phone-post {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 12px 8px;
-}
-
-.phone-avatar {
-  display: grid;
-  place-items: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: linear-gradient(140deg, #e2542c, #8a2b16);
-  color: #f6efe6;
-  font-size: 7px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.phone-handle {
-  flex: 1;
-  min-width: 0;
-  font-size: 8px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.62;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.phone-home {
-  display: block;
-  width: 32%;
-  height: 3px;
-  margin: 4px auto 7px;
-  border-radius: 3px;
-  background: currentColor;
-  opacity: 0.22;
-}
-
-.phone-status {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px 2px;
-  font-size: 8px;
-  letter-spacing: 0.04em;
-  opacity: 0.7;
-}
-
-.phone-bars {
-  display: flex;
-  gap: 2px;
-  align-items: flex-end;
-}
-
-.phone-bars i {
-  display: block;
-  width: 2px;
-  background: currentColor;
-  opacity: 0.8;
-}
-
-.phone-bars i:nth-child(1) { height: 3px; }
-.phone-bars i:nth-child(2) { height: 5px; }
-.phone-bars i:nth-child(3) { height: 7px; }
-.phone-bars i:nth-child(4) { height: 9px; }
-
-.phone-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 12px 8px;
-  border-bottom: 1px solid rgba(243, 236, 226, 0.08);
-  font-size: 9px;
-}
-
-.phone-title {
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.phone-back,
-.phone-more {
-  opacity: 0.6;
+  background: #0a0f1c;
+  box-shadow: inset 0 0 0 1px rgba(243, 236, 226, 0.12);
 }
 
 .phone-stage {
@@ -284,40 +232,10 @@
   }
 }
 
-.phone-actions {
-  display: flex;
-  gap: 12px;
-  padding: 8px 12px 4px;
-  font-size: 11px;
-  opacity: 0.75;
-}
 
-.phone-caption {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin: 0;
-  padding: 0 12px 5px;
-  font-size: 8.5px;
-  line-height: 1.45;
-  opacity: 0.72;
-}
 
-.phone-caption span {
-  opacity: 0.75;
-}
 
-.phone-caption strong {
-  font-weight: 600;
-}
 
-.phone-count {
-  margin: 0;
-  padding: 0 12px 4px;
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  opacity: 0.4;
-}
 
 /* Rail */
 
@@ -1021,6 +939,7 @@
   }
 
   .phone {
+    --film-band: 22px;
     max-width: 29vh;
   }
 
@@ -1083,12 +1002,32 @@
     padding-inline: var(--pad);
   }
 
+  /* At this width the strip has to read as film from its holes alone, so the
+     bands and the perforations grow relative to the frame instead of shrinking. */
   .visuals-side .phone {
+    --film-band: 15px;
     flex: 0 0 auto;
-    width: 116px;
-    max-width: 116px;
-    padding: 5px;
-    border-radius: 22px;
+    width: 124px;
+    max-width: 124px;
+    padding: var(--film-band) 8px;
+    border-radius: 2px;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 5px, rgba(243, 236, 226, 0.5) 5px 11px)
+        left 3px top 0 / 3px 100% no-repeat,
+      repeating-linear-gradient(180deg, transparent 0 5px, rgba(243, 236, 226, 0.5) 5px 11px)
+        right 3px top 0 / 3px 100% no-repeat,
+      #14110b;
+  }
+
+  .visuals-side .phone::before,
+  .visuals-side .phone::after {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 4px,
+      rgba(243, 236, 226, 0.85) 4px 10px,
+      transparent 10px 14px
+    );
+    background-size: 14px 6px;
   }
 
   .visuals-caption {
@@ -1119,25 +1058,9 @@
     padding-inline: var(--pad);
   }
 
-  .phone-post {
-    gap: 5px;
-    padding: 6px 9px 7px;
-  }
 
-  .phone-avatar {
-    width: 14px;
-    height: 14px;
-    font-size: 6px;
-  }
 
-  .phone-handle {
-    font-size: 6.5px;
-    letter-spacing: 0.02em;
-  }
 
-  .phone-home {
-    margin: 3px auto 5px;
-  }
 
   .tile {
     flex-basis: min(66vw, 270px);
