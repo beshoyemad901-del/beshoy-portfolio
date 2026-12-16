@@ -694,6 +694,26 @@
   object-fit: cover;
 }
 
+/* Whole artwork on show: the poster sits inside a cream mount instead of being cropped. */
+.hook-back.is-contain {
+  background: var(--hook-mount, var(--navy));
+}
+
+.hook-back.is-contain img {
+  object-fit: contain;
+  padding: 26px 0 30px;
+}
+
+.hook-back.is-contain .hook-design {
+  background: transparent;
+}
+
+/* Keep the back button clear of the design label on artwork backs. */
+.hook-back.is-art .hook-back-btn {
+  top: 14px;
+  bottom: auto;
+}
+
 .hook-design {
   position: absolute;
   left: 0;

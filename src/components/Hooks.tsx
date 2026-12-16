@@ -68,7 +68,10 @@ function HookCard({ hook, index }: { hook: Hook; index: number }) {
           </button>
         </div>
 
-        <div className="hook-face hook-back">
+        <div
+          className={`hook-face hook-back${hook.src ? ' is-art' : ''}${hook.fit === 'contain' ? ' is-contain' : ''}`}
+          style={hook.mount ? { ['--hook-mount' as string]: hook.mount } : undefined}
+        >
           {hook.src ? (
             <>
               <img src={hook.src} alt={hook.alt} loading="lazy" />
@@ -119,7 +122,7 @@ export function Hooks() {
 
         <Reveal delay={100}>
           <p className="lede">
-            Seven opening lines in Arabic and English, as I wrote them. Flip a card to see what it belongs to.
+            Eight opening lines in Arabic and English, as I wrote them. Flip a card to see what it belongs to.
           </p>
         </Reveal>
 

@@ -308,6 +308,10 @@ export type Hook = {
   src?: string;
   alt?: string;
   design?: string;
+  /** Back-face image fit. `contain` shows the whole artwork instead of cropping it. */
+  fit?: 'cover' | 'contain';
+  /** Letterbox colour behind a `contain` artwork; defaults to the cream mount. */
+  mount?: string;
 };
 
 /**
@@ -319,9 +323,14 @@ export const hooks: Hook[] = [
   {
     id: 'nivea',
     lang: 'ar',
-    line: 'تحدي head line من نيفيا :\nفي عز الليل نيفيا تنورك',
+    line: 'في عز الليل.. نيفيا تنورك',
     meta: 'Arabic',
     campaign: 'Nivea headline challenge',
+    src: 'work/nivea-night.jpg',
+    alt: 'Nivea Night tin open on a deep navy field, the lid resting against the jar',
+    design: 'Nivea, night cream',
+    fit: 'contain',
+    mount: '#030d37',
   },
   { id: 'strategy', lang: 'ar', line: 'إن غابت الاستراتيجي اضرب يا سوق', meta: 'Arabic' },
   { id: 'car-engine', lang: 'ar', line: '٥ غلطات بتعملهم عشان تدمر موتور عربيتك !!', meta: 'Arabic' },
@@ -354,6 +363,17 @@ export const hooks: Hook[] = [
     src: 'work/d98.jpg',
     alt: 'FORMA ATF DIII bottle beside a gear stick wearing a gold crown',
     design: 'FORMA, transmission fluid',
+  },
+  {
+    id: 'celune-hoodie',
+    lang: 'en',
+    line: 'One Hoodie. Seven Moods.',
+    meta: 'English',
+    campaign: 'Cèlune',
+    src: 'work/celune-hoodie.jpg',
+    alt: 'Cèlune poster: one zip hoodie shown in seven colourways under the Cèlune crescent logo',
+    design: 'Cèlune, product range',
+    fit: 'contain',
   },
 ];
 
