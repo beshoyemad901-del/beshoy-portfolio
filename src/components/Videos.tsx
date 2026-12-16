@@ -92,7 +92,7 @@ export function Videos() {
 
         <Reveal delay={100}>
           <p className="lede">
-            Nine cuts on one old set. Turn the dial: the picture goes to static, the next channel comes up, and the
+            Ten cuts on one old set. Turn the dial: the picture goes to static, the next channel comes up, and the
             reel plays inside the box.
           </p>
         </Reveal>

@@ -387,6 +387,7 @@ export const videos: Video[] = [
   { id: 'menu', label: 'Menu launch', kind: 'Menu launch', cover: 'work/video-06.jpg', driveId: '1uDJRnCyHowqc3LV6CM1W_84BhhfAeSJA', clip: 'media/menu-launch.mp4' },
   { id: 'mascot', label: 'Mascot spot', kind: 'Mascot spot', cover: 'work/video-07.jpg', driveId: '11o8H9EA5gUO8eZx8UOA7DCVJ2aEc0iAW', clip: 'media/mascot.mp4' },
   { id: 'retail', label: 'Retail spot', kind: 'Retail spot', cover: 'work/video-08.jpg', driveId: '1KyhuYqBwIRciA0uL8JfSbXE1dgPlNbc5', clip: 'media/retail.mp4' },
+  { id: 'lots', label: 'Loyalty app reel', kind: 'LOTS', cover: 'work/video-09.jpg', driveId: '', clip: 'media/lots-reel.mp4' },
 ];
 
 export const experience = [
