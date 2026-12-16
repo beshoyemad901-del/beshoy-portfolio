@@ -495,17 +495,6 @@ export const certifications: Certification[] = [
 ];
 
 /** The drifting collage behind the hero. */
-export const heroCollage = [
-  'work/stage-saddle.jpg',
-  'work/western-20.jpg',
-  'work/stage-cimilre.jpg',
-  'work/stage-lots.jpg',
-  'work/wall-acting-1.jpg',
-  'work/wall-decode.jpg',
-  'work/stage-yummy.jpg',
-  'work/stage-nokhba.jpg',
-];
-
 export const sections = [
   { id: 'about', num: '02', label: 'About' },
   { id: 'method', num: '03', label: 'How I think' },

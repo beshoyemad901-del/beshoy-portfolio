@@ -1112,27 +1112,24 @@
     padding-block: 92px 76px;
   }
 
-  /* On a phone the collage becomes a quiet backdrop: three small pieces, dimmed,
-     pinned to the edges so nothing sits under the name or the numbers. */
-  .hero-collage {
-    opacity: 0.42;
-  }
-
-  .hero-tile--2,
-  .hero-tile--4,
-  .hero-tile--5,
-  .hero-tile--7,
-  .hero-tile--8 {
+  /* On a phone the field thins out and the bulb moves up into the clear strip
+     above the eyebrow, where nothing else sits. */
+  .hero-bubble--fill {
     display: none;
   }
 
-  .hero-tile {
-    width: clamp(74px, 22vw, 104px);
+  .hero-bulb {
+    left: auto;
+    right: 7%;
+    top: 4.4%;
+    width: 42px;
   }
 
-  .hero-tile--1 { left: -7%; top: 3%; }
-  .hero-tile--3 { left: 63%; top: 1%; }
-  .hero-tile--6 { right: -8%; top: 30%; }
+  .hero-field-word {
+    left: 9%;
+    top: 6%;
+    font-size: 13px;
+  }
 
   .hero-where {
     display: none;
@@ -1229,7 +1226,7 @@
   .reveal,
   .split-in,
   .hero-letter,
-  .hero-tile {
+  .hero-bubble {
     opacity: 1 !important;
     transform: none !important;
   }

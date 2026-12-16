@@ -513,56 +513,162 @@ a {
   overflow: hidden;
 }
 
-.hero-collage {
+/* The hero backdrop: a slow field of thought bubbles, the word "creative" and
+   one line-drawn bulb that warms up after two seconds. The layer sits under the
+   text scrim (z-index 0, the scrim is 1, the copy is 2), so it never competes. */
+.hero-field {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.86;
+  overflow: hidden;
 }
 
-.hero-tile {
+.hero-bubble {
   position: absolute;
   display: block;
-  width: clamp(104px, 13vw, 196px);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 2px;
-  opacity: 0;
-  animation: tile-in 1200ms var(--ease-out) forwards;
-  animation-delay: calc(var(--i, 0) * 60ms + 120ms);
-  transform: translate3d(0, calc(var(--parallax, 0) * var(--drift, 1) * 46px), 0) rotate(var(--rot, 0deg));
-  transition: transform 200ms linear;
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  border-radius: 50%;
+  animation: field-drift var(--dur, 44s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
 }
 
-.hero-tile img {
+.hero-bubble--ring,
+.hero-bubble--thought {
+  border: 1px solid rgba(243, 236, 226, 0.3);
+}
+
+.hero-bubble--orange {
+  border: 1px solid rgba(228, 87, 46, 0.34);
+}
+
+.hero-bubble--fill {
+  background: rgba(243, 236, 226, 0.07);
+  border: 1px solid rgba(243, 236, 226, 0.14);
+}
+
+.hero-bubble--dot {
+  background: rgba(243, 236, 226, 0.42);
+}
+
+/* Two small trailing dots turn a ring into a thought bubble. */
+.hero-bubble--thought::before,
+.hero-bubble--thought::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 236, 226, 0.24);
+}
+
+.hero-bubble--thought::before {
+  width: 34%;
+  height: 34%;
+  left: -4%;
+  bottom: -26%;
+}
+
+.hero-bubble--thought::after {
+  width: 17%;
+  height: 17%;
+  left: -22%;
+  bottom: -50%;
+}
+
+.hero-field-word {
+  position: absolute;
+  left: 57%;
+  top: 19%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  opacity: 0.95;
+  --dur: 58s;
+  --delay: -14s;
+  --rise: 30px;
+  --sway: -16px;
+  animation: field-drift var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.hero-bulb {
+  position: absolute;
+  right: 8%;
+  top: 26%;
+  width: clamp(46px, 4.4vw, 60px);
+  aspect-ratio: 1;
+  color: rgba(243, 236, 226, 0.72);
+  --dur: 64s;
+  --delay: -34s;
+  --rise: 20px;
+  --sway: 10px;
+  animation: field-drift var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.hero-bulb-svg {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.9;
-  filter: saturate(0.92) contrast(1.02) brightness(0.94);
+  overflow: visible;
 }
 
-@keyframes tile-in {
+/* Base state is the lit bulb, so a reduced-motion device gets it already warm.
+   The animation starts it faint and warms it once, then holds. */
+.hero-bulb-filament {
+  stroke: var(--accent);
+  opacity: 1;
+  animation: filament-warm 1800ms ease-out 2000ms both;
+}
+
+.hero-bulb-halo {
+  position: absolute;
+  inset: -60%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(228, 87, 46, 0.34) 0%,
+    rgba(228, 87, 46, 0.12) 44%,
+    rgba(228, 87, 46, 0) 72%
+  );
+  opacity: 0.9;
+  animation: halo-in 2200ms ease-out 2000ms both;
+  pointer-events: none;
+}
+
+@keyframes field-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  58% {
+    transform: translate3d(var(--sway, 8px), calc(var(--rise, 22px) * -1), 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes filament-warm {
   from {
-    opacity: 0;
-    transform: translate3d(0, calc(var(--parallax, 0) * var(--drift, 1) * 46px + 26px), 0) scale(0.94)
-      rotate(var(--rot, 0deg));
+    opacity: 0.16;
   }
   to {
-    opacity: 0.92;
+    opacity: 1;
   }
 }
 
-.hero-tile--1 { left: -2%; top: 5%; --rot: -6deg; --i: 0; }
-.hero-tile--2 { left: 5%; top: 40%; --rot: 4deg; --i: 1; width: clamp(92px, 10vw, 150px); }
-.hero-tile--3 { left: 27%; top: -4%; --rot: -3deg; --i: 2; width: clamp(92px, 10.5vw, 158px); }
-.hero-tile--4 { right: 25%; top: -3%; --rot: 5deg; --i: 3; width: clamp(92px, 10.5vw, 158px); }
-.hero-tile--5 { right: 3%; top: 12%; --rot: -5deg; --i: 4; }
-.hero-tile--6 { right: -3%; top: 42%; --rot: 6deg; --i: 5; width: clamp(92px, 10vw, 150px); }
-.hero-tile--7 { left: 40%; top: 44%; --rot: 3deg; --i: 6; width: clamp(70px, 7vw, 108px); }
-.hero-tile--8 { right: 38%; top: 40%; --rot: -8deg; --i: 7; width: clamp(70px, 7vw, 104px); }
+@keyframes halo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
 
 .hero-inner {
   position: relative;
@@ -586,7 +692,7 @@ a {
   position: absolute;
   inset: -16% -22%;
   z-index: -1;
-  background: radial-gradient(78% 74% at 50% 44%, rgba(15, 22, 41, 0.95) 0%, rgba(15, 22, 41, 0.82) 54%, rgba(15, 22, 41, 0.2) 82%, rgba(15, 22, 41, 0) 96%);
+  background: radial-gradient(78% 74% at 50% 44%, rgba(15, 22, 41, 0.9) 0%, rgba(15, 22, 41, 0.72) 54%, rgba(15, 22, 41, 0.18) 82%, rgba(15, 22, 41, 0) 96%);
 }
 
 .hero-topline {
