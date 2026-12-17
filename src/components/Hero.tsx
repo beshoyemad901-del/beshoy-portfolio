@@ -174,11 +174,11 @@ export function Hero() {
         </p>
 
         <p className="hero-statement">
-          Content marketer. I write the strategy, then make the content that carries it.
+          I develop the strategy, then create the content that brings it to life.
         </p>
 
         <p className="hero-lede">
-          4 years in Egypt and the Gulf, 25+ brands, from the first idea to the exported file.
+          4 years of experience across Egypt and the Gulf, working with 25+ brands from the first idea to final execution.
         </p>
 
         <div className="hero-actions">
