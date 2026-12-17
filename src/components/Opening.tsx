@@ -4,6 +4,15 @@ import { Noise } from './Noise';
 
 type Phase = 'power' | 'static' | 'ident' | 'off' | 'done';
 
+/** Absolute marks from mount, in milliseconds. */
+const TIMELINE: ReadonlyArray<{ at: number; phase: Phase }> = [
+  { at: 0, phase: 'power' },
+  { at: 760, phase: 'static' },
+  { at: 1580, phase: 'ident' },
+  { at: 2760, phase: 'off' },
+  { at: 3460, phase: 'done' },
+];
+
 /**
  * The ident: an old set powering on. A line snaps open into a picture, the tube
  * throws static and rolls, then his name and title settle on the screen and the
@@ -20,18 +29,37 @@ export function Opening() {
     if (phase === 'done') document.documentElement.classList.add('is-ready');
   }, [phase]);
 
+  // One clock for the whole ident. The marks are absolute times from mount, so a
+  // slow frame can only delay a phase by that frame, never add to the ones after
+  // it: the set is always done in 3.46s. 760 is the crt-open animation, 1580 lands
+  // after the static, 2760 starts the collapse, and 3460 lets the 460ms crt-off and
+  // its 700ms fade finish before the overlay unmounts.
   React.useEffect(() => {
     if (phase === 'done') return;
-    const timers: number[] = [];
-    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const start = performance.now();
+    let frame = 0;
+    let current: Phase = 'power';
 
-    if (phase === 'power') later(() => setPhase('static'), 760);
-    if (phase === 'static') later(() => setPhase('ident'), 1580);
-    if (phase === 'ident') later(() => setPhase('off'), 2760);
-    if (phase === 'off') later(() => setPhase('done'), 3220);
+    const tick = () => {
+      const elapsed = performance.now() - start;
+      let next: Phase = 'done';
+      for (const step of TIMELINE) if (elapsed >= step.at) next = step.phase;
+      if (next !== current) {
+        current = next;
+        setPhase(next);
+      }
+      if (next !== 'done') frame = requestAnimationFrame(tick);
+    };
 
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [phase]);
+    frame = requestAnimationFrame(tick);
+    // A frame loop pauses in a background tab, so the final unlock also has a timer.
+    const guard = window.setTimeout(() => setPhase('done'), TIMELINE[TIMELINE.length - 1].at + 80);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(guard);
+    };
+  }, [phase === 'done']);
 
   React.useEffect(() => {
     if (phase === 'done') return;
