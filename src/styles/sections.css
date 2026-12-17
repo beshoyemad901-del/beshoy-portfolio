@@ -1209,3 +1209,205 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Before & After — the SADDLE storyboard against the film it became
+   ========================================================================== */
+
+.ba {
+  margin: 0 0 clamp(32px, 4.6vw, 56px);
+}
+
+.ba-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px clamp(24px, 4vw, 48px);
+  align-items: start;
+  padding-bottom: clamp(16px, 2vw, 22px);
+  margin-bottom: clamp(16px, 2.4vw, 26px);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.ba-title {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(27px, 3.6vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.032em;
+}
+
+.ba-body {
+  max-width: 56ch;
+  margin: 0;
+  font-size: clamp(14.5px, 1.55vw, 16.5px);
+  line-height: 1.62;
+  opacity: 0.74;
+}
+
+.ba-mark {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  padding-top: 4px;
+  text-align: right;
+}
+
+.ba-logo {
+  display: block;
+  width: clamp(64px, 6.4vw, 88px);
+  height: auto;
+}
+
+.ba-meta {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.52;
+}
+
+.ba-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.5vw, 18px);
+}
+
+.ba-panel {
+  position: relative;
+  background: var(--navy);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(15, 22, 41, 0.17);
+}
+
+.ba-shot-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: var(--navy-deep);
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ba-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: ba-in 760ms var(--ease-out) both;
+}
+
+.ba-shot--under {
+  animation: none;
+}
+
+@keyframes ba-in {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ba-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 9px 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: rgba(10, 16, 32, 0.72);
+  border: 1px solid rgba(243, 236, 226, 0.2);
+  border-radius: 2px;
+}
+
+.ba-tag--after {
+  color: var(--navy);
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.ba-play {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px 7px 11px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cream);
+  background: rgba(10, 16, 32, 0.74);
+  border: 1px solid rgba(243, 236, 226, 0.22);
+  transition: background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease);
+}
+
+.ba-panel--after .ba-shot-wrap:hover .ba-play,
+.ba-panel--after .ba-shot-wrap:focus-visible .ba-play {
+  color: var(--navy);
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.ba-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(243, 236, 226, 0.16);
+}
+
+.ba-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 620ms var(--ease-out);
+}
+
+.ba-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.ba-step {
+  width: 15px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(15, 22, 41, 0.18);
+  cursor: pointer;
+  transition: background 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.ba-step:hover {
+  background: rgba(15, 22, 41, 0.4);
+}
+
+.ba-step.is-on {
+  background: var(--accent);
+}

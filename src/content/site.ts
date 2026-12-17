@@ -410,6 +410,36 @@ export const videos: Video[] = [
   { id: 'lots', label: 'Loyalty app reel', kind: 'LOTS', cover: 'work/video-09.jpg', driveId: '', clip: 'media/lots-reel.mp4' },
 ];
 
+/**
+ * The SADDLE AlUla storyboard, frame for frame against the reel it became.
+ * `frame` is the drawn board pulled from the client document, `film` is the
+ * matching moment cut from the finished film, so the two step together.
+ */
+export type StoryboardPair = { title: string; frame: string; film: string };
+
+export const storyboard = {
+  logo: 'logos/saddle.png',
+  body: 'I storyboarded every frame before a second of it was generated. The film came back the way I pictured it. Look how close they are.',
+  meta: 'SADDLE · AlUla · 35s',
+  pairs: [
+    { title: 'The First Impact', frame: 'work/saddle-sb/sb01.jpg', film: 'work/saddle-sb/film01.jpg' },
+    { title: 'The Arabian Legend', frame: 'work/saddle-sb/sb02.jpg', film: 'work/saddle-sb/film02.jpg' },
+    { title: 'The Eyes of Heritage', frame: 'work/saddle-sb/sb03.jpg', film: 'work/saddle-sb/film03.jpg' },
+    { title: 'Arabian Motion', frame: 'work/saddle-sb/sb04.jpg', film: 'work/saddle-sb/film04.jpg' },
+    { title: 'The Land of AlUla', frame: 'work/saddle-sb/sb05.jpg', film: 'work/saddle-sb/film05.jpg' },
+    { title: 'Unstoppable', frame: 'work/saddle-sb/sb06.jpg', film: 'work/saddle-sb/film06.jpg' },
+    { title: 'The Saddle', frame: 'work/saddle-sb/sb07.jpg', film: 'work/saddle-sb/film07.jpg' },
+    { title: 'The Saudi Identity', frame: 'work/saddle-sb/sb08.jpg', film: 'work/saddle-sb/film08.jpg' },
+    { title: 'The Transformation', frame: 'work/saddle-sb/sb09.jpg', film: 'work/saddle-sb/film09.jpg' },
+    { title: 'The Art of Coffee', frame: 'work/saddle-sb/sb10.jpg', film: 'work/saddle-sb/film10.jpg' },
+    { title: 'The Perfect Pour', frame: 'work/saddle-sb/sb11.jpg', film: 'work/saddle-sb/film11.jpg' },
+    { title: 'The Art of Serving', frame: 'work/saddle-sb/sb12.jpg', film: 'work/saddle-sb/film12.jpg' },
+    { title: 'The Hospitality Reveal', frame: 'work/saddle-sb/sb13.jpg', film: 'work/saddle-sb/film13.jpg' },
+    { title: 'The Saddle Experience', frame: 'work/saddle-sb/sb14.jpg', film: 'work/saddle-sb/film14.jpg' },
+    { title: 'The Final Signature', frame: 'work/saddle-sb/sb15.jpg', film: 'work/saddle-sb/film15.jpg' },
+  ] as StoryboardPair[],
+};
+
 export const experience = [
   { role: 'Content Creator', place: 'Digicraft, Cairo', when: '2026 to now', now: true },
   { role: 'Content Creator', place: 'Nia_Agency, Giza', when: '2025', now: false },

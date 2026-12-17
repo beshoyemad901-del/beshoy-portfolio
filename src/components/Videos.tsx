@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { videos, type Video } from '../content/site';
 import { Reveal, SplitText, useEscape, useScrollLock } from '../lib/motion';
+import { BeforeAfter } from './BeforeAfter';
 import { CloseMark, PlayMark, PowerMark } from './Marks';
 import { Noise } from './Noise';
 
@@ -95,6 +96,10 @@ export function Videos() {
             Ten cuts on one old set. Turn the dial: the picture goes to static, the next channel comes up, and the
             reel plays inside the box.
           </p>
+        </Reveal>
+
+        <Reveal delay={130}>
+          <BeforeAfter onPlay={() => setSheet(videos[0])} />
         </Reveal>
 
         <Reveal delay={140}>

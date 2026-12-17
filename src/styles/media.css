@@ -1178,6 +1178,43 @@
     grid-template-columns: 1fr;
   }
 
+  /* The storyboard sits above the film on a phone: same step, read top to bottom. */
+  .ba-head {
+    grid-template-columns: 1fr;
+  }
+
+  .ba-mark {
+    justify-items: start;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: start;
+    gap: 12px;
+    text-align: left;
+    padding-top: 0;
+  }
+
+  .ba-logo {
+    width: 62px;
+  }
+
+  .ba-pair {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ba-tag {
+    top: 8px;
+    left: 8px;
+    font-size: 9px;
+    padding: 4px 8px 3px;
+  }
+
+  .ba-play {
+    bottom: 10px;
+    padding: 6px 11px 6px 9px;
+    font-size: 9px;
+  }
+
   .footer-inner {
     flex-direction: column;
   }
