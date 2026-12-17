@@ -178,7 +178,7 @@ export function Hero() {
         </p>
 
         <p className="hero-lede">
-          3.5 years in Egypt and the Gulf, 25+ brands, from the first idea to the exported file.
+          4 years in Egypt and the Gulf, 25+ brands, from the first idea to the exported file.
         </p>
 
         <div className="hero-actions">

@@ -30,7 +30,7 @@ export const positioning =
 /** Hero stats. `value` is the number the counter runs to. */
 export const stats = [
   { value: 25, suffix: '+', label: 'Brands worked with' },
-  { value: 3.5, suffix: 'yrs', label: 'In content marketing', decimals: 1 },
+  { value: 4, suffix: 'yrs', label: 'In content marketing' },
   { value: 2, suffix: '', label: 'Markets, Egypt and Saudi Arabia' },
 ];
 
@@ -39,7 +39,7 @@ export const cycleWords = ['Calendars', 'Strategy', 'Scripts', 'Media production
 export const facts = [
   { label: 'Based in', value: 'Cairo, Egypt' },
   { label: 'Markets', value: 'Egypt, Saudi Arabia, and US market work' },
-  { label: 'Experience', value: '3.5 years in content marketing' },
+  { label: 'Experience', value: '4 years in content marketing' },
   { label: 'Brands worked with', value: '25+' },
   { label: 'Works in', value: 'Arabic and English' },
 ];
