@@ -28,7 +28,7 @@ export const positioning =
   'Most content problems are not design problems. I fix the message first, then the calendar, the copy and the visuals have somewhere to stand.';
 
 /** Hero stats. `value` is the number the counter runs to. */
-export const stats = [
+export const stats: { value: number; suffix: string; label: string; decimals?: number }[] = [
   { value: 25, suffix: '+', label: 'Brands worked with' },
   { value: 4, suffix: 'yrs', label: 'In content marketing' },
   { value: 2, suffix: '', label: 'Markets, Egypt and Saudi Arabia' },
