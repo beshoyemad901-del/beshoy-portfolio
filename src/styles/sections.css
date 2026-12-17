@@ -1257,6 +1257,10 @@
   display: block;
   width: clamp(64px, 6.4vw, 88px);
   height: auto;
+  padding: 9px 11px 8px;
+  background: var(--navy);
+  border-radius: 3px;
+  box-shadow: 0 8px 18px rgba(15, 22, 41, 0.16);
 }
 
 .ba-meta {
