@@ -14,6 +14,8 @@ export const contact = {
   whatsappLabel: '+20 120 082 0906',
   linkedin: 'https://www.linkedin.com/in/beshoy-shalaby-b1487b349/',
   email: 'beshoyemad901@gmail.com',
+  /** The ATS CV, served from the site root as a plain file download. */
+  cv: 'Beshoy-Shalaby-CV.pdf',
 };
 
 export const meta = {

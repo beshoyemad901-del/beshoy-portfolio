@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { contact } from '../content/site';
 import { Reveal, SplitText, useMagnetic } from '../lib/motion';
-import { LinkedInMark, MailMark, PhoneMark, WhatsAppMark } from './Marks';
+import { ArrowDown, LinkedInMark, MailMark, PhoneMark, WhatsAppMark } from './Marks';
 
 type ChannelKey = 'email' | 'linkedin' | 'phone';
 
@@ -136,6 +136,26 @@ export function Contact() {
             </span>
             <WhatsAppMark size={26} />
           </a>
+        </Reveal>
+
+        <Reveal delay={165}>
+          <div className="contact-direct">
+            <a className="direct-mail" href={`mailto:${contact.email}`} data-cursor="Email">
+              <MailMark size={15} />
+              {contact.email}
+            </a>
+            <a
+              className="cv-btn"
+              href={contact.cv}
+              download="Beshoy-Shalaby-CV.pdf"
+              type="application/pdf"
+              data-cursor="Download"
+            >
+              <ArrowDown size={14} />
+              Download CV
+              <span className="cv-btn-meta">PDF</span>
+            </a>
+          </div>
         </Reveal>
 
         <Reveal delay={180}>
