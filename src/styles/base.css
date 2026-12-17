@@ -642,6 +642,14 @@ a {
 
 /* A closed loop, so nothing jumps when it repeats: the bubble rises and slides
    sideways, then comes back down to where it started. */
+/* The opening ident covers the hero for about three seconds, so the bulb waits for
+   it: paused on the faint frame until the page is ready, then it warms up on screen.
+   The field itself runs from load, so it is already drifting when the hero appears. */
+html:not(.is-ready) .hero-bulb-filament,
+html:not(.is-ready) .hero-bulb-halo {
+  animation-play-state: paused;
+}
+
 @keyframes field-drift {
   0% {
     transform: translate3d(0, 0, 0);
