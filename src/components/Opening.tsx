@@ -7,10 +7,10 @@ type Phase = 'power' | 'static' | 'ident' | 'off' | 'done';
 /** Absolute marks from mount, in milliseconds. */
 const TIMELINE: ReadonlyArray<{ at: number; phase: Phase }> = [
   { at: 0, phase: 'power' },
-  { at: 760, phase: 'static' },
-  { at: 1580, phase: 'ident' },
-  { at: 2760, phase: 'off' },
-  { at: 3460, phase: 'done' },
+  { at: 1120, phase: 'static' },
+  { at: 2329, phase: 'ident' },
+  { at: 4068, phase: 'off' },
+  { at: 5100, phase: 'done' },
 ];
 
 /**
@@ -31,9 +31,11 @@ export function Opening() {
 
   // One clock for the whole ident. The marks are absolute times from mount, so a
   // slow frame can only delay a phase by that frame, never add to the ones after
-  // it: the set is always done in 3.46s. 760 is the crt-open animation, 1580 lands
-  // after the static, 2760 starts the collapse, and 3460 lets the 460ms crt-off and
-  // its 700ms fade finish before the overlay unmounts.
+  // it: the set is always done in 5.1s. Every mark and every animation in
+  // scene.css is the 3.46s original multiplied by --op-scale (1.474), so the
+  // phases keep their proportions: 1120 is the crt-open animation, 2329 lands
+  // after the static, 4068 starts the collapse, and 5100 lets the crt-off and its
+  // fade finish before the overlay unmounts.
   React.useEffect(() => {
     if (phase === 'done') return;
     const start = performance.now();
