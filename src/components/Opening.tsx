@@ -106,7 +106,7 @@ export function Opening() {
               </span>
             ))}
           </p>
-          <p className="opening-role">Senior Content Creator</p>
+          <p className="opening-role">Content Marketer</p>
           <p className="opening-where">Cairo · Egypt &amp; KSA</p>
         </div>
 

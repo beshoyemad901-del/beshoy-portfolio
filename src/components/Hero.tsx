@@ -145,7 +145,7 @@ export function Hero() {
           <p className="eyebrow">
             <span className="eyebrow-num">01</span>
             <span className="eyebrow-dash" />
-            <span>Senior Content Creator</span>
+            <span>Content Marketer</span>
           </p>
           <p className="hero-where">Cairo · Egypt &amp; KSA</p>
         </div>

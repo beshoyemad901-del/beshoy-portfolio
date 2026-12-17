@@ -8,7 +8,7 @@
 
 export const contact = {
   name: 'Beshoy Shalaby',
-  title: 'Senior Content Creator',
+  title: 'Content Marketer',
   where: 'Cairo, Egypt',
   whatsapp: 'https://wa.me/201200820906',
   whatsappLabel: '+20 120 082 0906',
@@ -17,7 +17,7 @@ export const contact = {
 };
 
 export const meta = {
-  siteTitle: 'Beshoy Shalaby — Senior Content Creator | Egypt & KSA',
+  siteTitle: 'Beshoy Shalaby — Content Marketer | Egypt & KSA',
   description:
     'Content strategy, copy, calendars and reels for brands in Egypt and Saudi Arabia. 25+ brands, in Arabic and English.',
 };
