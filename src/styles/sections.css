@@ -1415,3 +1415,107 @@
 .ba-step.is-on {
   background: var(--accent);
 }
+
+/* ==========================================================================
+   The card's artwork flying into the case study it opens
+   ========================================================================== */
+
+.case-morph {
+  position: fixed;
+  z-index: 260;
+  overflow: hidden;
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(166deg, #f8f2e9, #e8dece);
+  box-shadow: 0 30px 60px -20px rgba(4, 8, 18, 0.6);
+  will-change: left, top, width, height;
+}
+
+.case-morph-logo,
+.case-morph-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.case-morph-logo {
+  object-fit: contain;
+  padding: 14%;
+}
+
+.case-morph-photo {
+  object-fit: cover;
+}
+
+/* While the artwork is in the air, the slot it lands in stays empty. */
+.sheet.is-morphing .sheet-media img:first-of-type {
+  visibility: hidden;
+}
+
+/* Inside a case study the block keeps the sheet's own rhythm. */
+.sheet .ba {
+  margin: 4px 0 26px;
+}
+
+.sheet .ba-head {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.sheet .ba-title {
+  margin-bottom: 10px;
+  font-size: clamp(21px, 2.6vw, 27px);
+}
+
+.sheet .ba-body {
+  font-size: 14.5px;
+}
+
+.sheet .ba-logo {
+  width: 66px;
+}
+
+.ba-film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--navy-deep);
+  object-fit: contain;
+}
+
+.ba-frames {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 5px 9px 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: rgba(10, 16, 32, 0.74);
+  border: 1px solid rgba(243, 236, 226, 0.22);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.ba-panel--after .ba-tag--after {
+  z-index: 3;
+}
+
+/* The sheet holds still while the artwork flies: only its ink fades up. */
+.sheet.is-morphing {
+  animation: sheet-morph-in 240ms linear both;
+}
+
+@keyframes sheet-morph-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

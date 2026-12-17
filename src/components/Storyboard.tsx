@@ -1,21 +1,22 @@
 import * as React from 'react';
-import { storyboard } from '../content/site';
+import type { Storyboard as StoryboardData } from '../content/site';
 import { reduced } from '../lib/motion';
 import { PlayMark } from './Marks';
 
 const HOLD = 2800;
 
 /**
- * The SADDLE storyboard against the film it became: the drawn frame on the
- * left, the matching moment from the finished reel on the right. Both sides
- * advance together, so the resemblance is the thing you read rather than two
- * unrelated pictures.
+ * Inside a case study: the boards a film was made from, stepped frame for
+ * frame against the matching moment in the finished film. Both sides advance
+ * together, so the resemblance is the thing you read rather than two unrelated
+ * pictures. The After side plays the film itself in place.
  */
-export function BeforeAfter({ onPlay }: { onPlay: () => void }) {
-  const pairs = storyboard.pairs;
+export function Storyboard({ data }: { data: StoryboardData }) {
+  const pairs = data.pairs;
   const [state, setState] = React.useState({ step: 0, prev: 0 });
   const [paused, setPaused] = React.useState(false);
   const [live, setLive] = React.useState(false);
+  const [playing, setPlaying] = React.useState(false);
   const root = React.useRef<HTMLDivElement | null>(null);
 
   const go = React.useCallback(
@@ -43,12 +44,12 @@ export function BeforeAfter({ onPlay }: { onPlay: () => void }) {
   }, []);
 
   React.useEffect(() => {
-    if (!live || paused || reduced()) return;
+    if (!live || paused || playing || reduced()) return;
     const id = window.setInterval(() => {
       setState((current) => ({ step: (current.step + 1) % pairs.length, prev: current.step }));
     }, HOLD);
     return () => window.clearInterval(id);
-  }, [live, paused, pairs.length]);
+  }, [live, paused, playing, pairs.length]);
 
   // Fetch the next pair before it is needed, so the step never lands blank.
   React.useEffect(() => {
@@ -74,18 +75,16 @@ export function BeforeAfter({ onPlay }: { onPlay: () => void }) {
     >
       <div className="ba-head">
         <div className="ba-head-main">
-          <h3 className="ba-title" id="ba-title">
-            Before &amp; After
-          </h3>
-          <p className="ba-body">{storyboard.body}</p>
+          <h3 className="ba-title">Before &amp; After</h3>
+          <p className="ba-body">{data.body}</p>
         </div>
         <div className="ba-mark">
-          <img className="ba-logo" src={storyboard.logo} alt="SADDLE" />
-          <p className="ba-meta">{storyboard.meta}</p>
+          <img className="ba-logo" src={data.logo} alt="" />
+          <p className="ba-meta">{data.meta}</p>
         </div>
       </div>
 
-      <div className="ba-pair" aria-labelledby="ba-title">
+      <div className="ba-pair">
         <div className="ba-panel ba-panel--before">
           <button
             type="button"
@@ -111,31 +110,49 @@ export function BeforeAfter({ onPlay }: { onPlay: () => void }) {
         </div>
 
         <div className="ba-panel ba-panel--after">
-          <button
-            type="button"
-            className="ba-shot-wrap"
-            onClick={onPlay}
-            aria-label="Play the SADDLE film"
-            data-cursor="Play"
-          >
-            {state.prev !== state.step && (
-              <img className="ba-shot ba-shot--under" src={under.film} alt="" aria-hidden="true" />
-            )}
-            <img
-              key={`a${state.step}`}
-              className="ba-shot"
-              src={frame.film}
-              alt={`The film, ${frame.title}`}
-            />
-            <span className="ba-tag ba-tag--after">After</span>
-            <span className="ba-play">
-              <PlayMark size={13} />
-              <span>Play the film</span>
-            </span>
-            <span className="ba-bar" aria-hidden="true">
-              <i style={progress} />
-            </span>
-          </button>
+          <span className="ba-tag ba-tag--after">After</span>
+
+          {playing ? (
+            <>
+              <video
+                className="ba-film"
+                src={data.film}
+                poster={frame.film}
+                controls
+                autoPlay
+                playsInline
+                onEnded={() => setPlaying(false)}
+              />
+              <button type="button" className="ba-frames" onClick={() => setPlaying(false)}>
+                Frames
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="ba-shot-wrap"
+              onClick={() => setPlaying(true)}
+              aria-label="Play the film"
+              data-cursor="Play"
+            >
+              {state.prev !== state.step && (
+                <img className="ba-shot ba-shot--under" src={under.film} alt="" aria-hidden="true" />
+              )}
+              <img
+                key={`a${state.step}`}
+                className="ba-shot"
+                src={frame.film}
+                alt={`The film, ${frame.title}`}
+              />
+              <span className="ba-play">
+                <PlayMark size={13} />
+                <span>Play the film</span>
+              </span>
+              <span className="ba-bar" aria-hidden="true">
+                <i style={progress} />
+              </span>
+            </button>
+          )}
         </div>
       </div>
 

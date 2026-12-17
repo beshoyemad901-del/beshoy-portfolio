@@ -1,18 +1,34 @@
 import * as React from 'react';
 import { cases, type CaseStudy } from '../content/site';
-import { Reveal, SplitText, useEscape, useScrollLock, useTilt } from '../lib/motion';
+import { Reveal, SplitText, reduced, useEscape, useScrollLock, useTilt } from '../lib/motion';
 import { ArrowRight, CloseMark } from './Marks';
+import { Storyboard } from './Storyboard';
 
-function CaseCard({ item, index, wide, onOpen }: { item: CaseStudy; index: number; wide: boolean; onOpen: () => void }) {
+type Morph = { item: CaseStudy; from: DOMRect; to: DOMRect; dir: 'open' | 'close' };
+
+const FLIGHT = 560;
+
+function CaseCard({
+  item,
+  index,
+  wide,
+  onOpen,
+}: {
+  item: CaseStudy;
+  index: number;
+  wide: boolean;
+  onOpen: (card: HTMLElement) => void;
+}) {
   const tilt = useTilt<HTMLButtonElement>(4, 16);
 
   return (
     <button
       type="button"
       className={`case${wide ? ' case--wide' : ''}`}
-      onClick={onOpen}
+      onClick={(event) => onOpen(event.currentTarget)}
       ref={tilt}
       data-cursor="Read"
+      data-case={item.id}
       aria-label={`Read the ${item.brand} case study`}
       style={{ ['--i' as string]: index, ['--tint' as string]: item.tint }}
     >
@@ -59,7 +75,17 @@ function CaseCard({ item, index, wide, onOpen }: { item: CaseStudy; index: numbe
   );
 }
 
-function CaseSheet({ item, onClose }: { item: CaseStudy; onClose: () => void }) {
+function CaseSheet({
+  item,
+  onClose,
+  rootRef,
+  hideMedia,
+}: {
+  item: CaseStudy;
+  onClose: () => void;
+  rootRef: React.MutableRefObject<HTMLDivElement | null>;
+  hideMedia: boolean;
+}) {
   useScrollLock(true);
   useEscape(onClose);
 
@@ -68,9 +94,15 @@ function CaseSheet({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
   const rest = item.images.length > 2 ? item.images.slice(1) : item.images;
 
   return (
-    <div className="overlay" role="dialog" aria-modal="true" aria-label={`${item.brand} case study`}>
+    <div
+      className="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.brand} case study`}
+      ref={rootRef}
+    >
       <button type="button" className="overlay-scrim" onClick={onClose} aria-label="Close case study" />
-      <div className="sheet">
+      <div className={`sheet${hideMedia ? ' is-morphing' : ''}`}>
         <div className="sheet-top">
           <p className="eyebrow">
             <span className="eyebrow-num">Case</span>
@@ -98,6 +130,8 @@ function CaseSheet({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
             ))}
           </div>
         )}
+
+        {item.storyboard && <Storyboard data={item.storyboard} />}
 
         {item.reel && (
           <div className="sheet-reel">
@@ -168,6 +202,163 @@ function CaseSheet({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
 
 export function Cases() {
   const [active, setActive] = React.useState<CaseStudy | null>(null);
+  const [morph, setMorph] = React.useState<Morph | null>(null);
+  // The slot the artwork will land in stays empty from the sheet's first paint.
+  const [hiding, setHiding] = React.useState(false);
+  const pending = React.useRef<{ item: CaseStudy; from: DOMRect } | null>(null);
+  const overlay = React.useRef<HTMLDivElement | null>(null);
+  const flight = React.useRef<HTMLDivElement | null>(null);
+
+  const openCase = (item: CaseStudy, card: HTMLElement) => {
+    if (reduced()) {
+      setActive(item);
+      return;
+    }
+    const art = card.querySelector('.case-plate img') as HTMLElement | null;
+    const from = (art ?? card).getBoundingClientRect();
+    const go = () => {
+      pending.current = { item, from };
+      setHiding(true);
+      setActive(item);
+    };
+    // The sheet's first still has no height until it decodes, so let it arrive
+    // first: the artwork needs a real slot to land in.
+    const first = item.images[0]?.src;
+    if (!first) {
+      go();
+      return;
+    }
+    const preload = new Image();
+    let done = false;
+    const once = () => {
+      if (done) return;
+      done = true;
+      go();
+    };
+    preload.onload = once;
+    preload.onerror = once;
+    preload.src = first;
+    if (preload.complete) once();
+    window.setTimeout(once, 280);
+  };
+
+  const closeCase = React.useCallback(() => {
+    const item = active;
+    const root = overlay.current;
+    if (!item || reduced() || !root) {
+      setActive(null);
+      return;
+    }
+    const card = document.querySelector(`.case[data-case="${item.id}"]`) as HTMLElement | null;
+    const media = root.querySelector('.sheet-media img') as HTMLElement | null;
+    if (!card || !media) {
+      setActive(null);
+      return;
+    }
+    const art = card.querySelector('.case-plate img') as HTMLElement | null;
+    setMorph({ item, from: (art ?? card).getBoundingClientRect(), to: media.getBoundingClientRect(), dir: 'close' });
+  }, [active]);
+
+  // Warm each case's lead still, so a tap finds its landing slot already sized.
+  React.useEffect(() => {
+    const section = document.getElementById('cases');
+    if (!section) return;
+    let warmed = false;
+    const warm = () => {
+      if (warmed) return;
+      warmed = true;
+      cases.forEach((item) => {
+        const src = item.images[0]?.src;
+        if (src) {
+          const image = new Image();
+          image.src = src;
+        }
+      });
+    };
+    if (typeof IntersectionObserver === 'undefined') {
+      warm();
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0]?.isIntersecting) {
+        warm();
+        io.disconnect();
+      }
+    }, { rootMargin: '400px' });
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
+
+  // The sheet is on screen: measure where the artwork has to land, then fly it.
+  React.useLayoutEffect(() => {
+    if (!active || !pending.current) return;
+    const { item, from } = pending.current;
+    pending.current = null;
+    const sheet = overlay.current?.querySelector('.sheet') as HTMLElement | null;
+    const still = sheet?.querySelector('.sheet-media img') as HTMLElement | null;
+    const to = still?.getBoundingClientRect();
+    if (!to || to.height <= 8) {
+      // No slot to land in yet: open plainly rather than fly to the wrong place.
+      setHiding(false);
+      return;
+    }
+    setMorph({ item, from, to, dir: 'open' });
+  }, [active]);
+
+  React.useLayoutEffect(() => {
+    const node = flight.current;
+    if (!morph || !node) return;
+    const start = morph.dir === 'open' ? morph.from : morph.to;
+    const end = morph.dir === 'open' ? morph.to : morph.from;
+    const easing = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    const options: KeyframeAnimationOptions = { duration: FLIGHT, easing, fill: 'both' };
+
+    const box = node.animate(
+      [
+        { left: `${start.left}px`, top: `${start.top}px`, width: `${start.width}px`, height: `${start.height}px` },
+        { left: `${end.left}px`, top: `${end.top}px`, width: `${end.width}px`, height: `${end.height}px` },
+      ],
+      options,
+    );
+
+    const logo = node.querySelector('.case-morph-logo');
+    const photo = node.querySelector('.case-morph-photo');
+    const swapIn = [
+      { opacity: 1, offset: 0 },
+      { opacity: 1, offset: 0.52 },
+      { opacity: 0, offset: 1 },
+    ];
+    const swapOut = [
+      { opacity: 0, offset: 0 },
+      { opacity: 0, offset: 0.52 },
+      { opacity: 1, offset: 1 },
+    ];
+    const fades: Animation[] = [];
+    if (logo && photo) {
+      fades.push(logo.animate(morph.dir === 'open' ? swapIn : swapOut, options));
+      fades.push(photo.animate(morph.dir === 'open' ? swapOut : swapIn, options));
+    }
+
+    const fade = morph.dir === 'close' && overlay.current
+      ? overlay.current.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 300,
+          easing: 'linear',
+          fill: 'both',
+        })
+      : null;
+
+    box.onfinish = () => {
+      if (morph.dir === 'close') setActive(null);
+      setHiding(false);
+      setMorph(null);
+    };
+
+    return () => {
+      box.cancel();
+      fades.forEach((item) => item.cancel());
+      fade?.cancel();
+    };
+  }, [morph]);
 
   return (
     <section className="band band--navy" id="cases" aria-labelledby="cases-title">
@@ -197,14 +388,40 @@ export function Cases() {
                 item={item}
                 index={index}
                 wide={index === cases.length - 1 && cases.length % 2 === 1}
-                onOpen={() => setActive(item)}
+                onOpen={(card) => openCase(item, card)}
               />
             </Reveal>
           ))}
         </div>
       </div>
 
-      {active && <CaseSheet item={active} onClose={() => setActive(null)} />}
+      {active && (
+        <CaseSheet
+          item={active}
+          onClose={closeCase}
+          rootRef={overlay}
+          hideMedia={hiding}
+        />
+      )}
+
+      {morph && (
+        <div
+          className="case-morph"
+          ref={flight}
+          aria-hidden="true"
+          style={{
+            left: `${(morph.dir === 'open' ? morph.from : morph.to).left}px`,
+            top: `${(morph.dir === 'open' ? morph.from : morph.to).top}px`,
+            width: `${(morph.dir === 'open' ? morph.from : morph.to).width}px`,
+            height: `${(morph.dir === 'open' ? morph.from : morph.to).height}px`,
+          }}
+        >
+          <img className="case-morph-logo" src={morph.item.logo} alt="" />
+          {morph.item.images[0] && (
+            <img className="case-morph-photo" src={morph.item.images[0].src} alt="" />
+          )}
+        </div>
+      )}
     </section>
   );
 }
