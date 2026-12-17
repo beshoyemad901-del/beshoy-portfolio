@@ -73,7 +73,7 @@ export function Hero() {
   }, []);
 
   const scrollToWork = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    const target = document.getElementById('work');
+    const target = document.getElementById('cases');
     if (!target) return;
     event.preventDefault();
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -182,7 +182,7 @@ export function Hero() {
         </p>
 
         <div className="hero-actions">
-          <a className="btn btn--accent" href="#work" onClick={scrollToWork} ref={primary}>
+          <a className="btn btn--accent" href="#cases" onClick={scrollToWork} ref={primary}>
             See the work
             <ArrowDown />
           </a>
