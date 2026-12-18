@@ -390,8 +390,13 @@ html.has-quill * {
   transform-origin: 6px 41px;
   pointer-events: none;
   color: var(--cream);
-  transition: color 220ms var(--ease);
+  opacity: 0;
+  transition: color 220ms var(--ease), opacity 200ms var(--ease);
   will-change: transform;
+}
+
+.quill.is-live {
+  opacity: 1;
 }
 
 .quill-mark {

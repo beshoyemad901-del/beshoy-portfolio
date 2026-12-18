@@ -6,17 +6,23 @@ import { useMediaQuery } from '../lib/motion';
  * with the direction of travel, and the tip leaves an ink line that fades behind
  * it. Any element with `data-cursor="…"` lends the quill a label.
  *
- * Off on touch devices and for reduced motion, where the real cursor is left alone.
+ * It follows the mouse on a desktop and the finger on a touch screen. It only
+ * appears once a pointer has actually been placed, so it never sits stranded in
+ * a corner, and on touch it fades out a moment after the finger lifts instead of
+ * hanging over the page. It is `pointer-events: none` throughout, so taps and
+ * scrolling pass straight through it. Off for reduced motion, where the real
+ * cursor is left alone.
  */
 export function Quill() {
   const fine = useMediaQuery('(pointer: fine)');
+  const coarse = useMediaQuery('(pointer: coarse)');
   const still = useMediaQuery('(prefers-reduced-motion: reduce)');
   const quill = React.useRef<HTMLDivElement | null>(null);
   const inkRef = React.useRef<HTMLCanvasElement | null>(null);
   const [label, setLabel] = React.useState('');
 
   React.useEffect(() => {
-    if (!fine || still) return;
+    if ((!fine && !coarse) || still) return;
 
     const canvas = inkRef.current;
     const ctx = canvas?.getContext('2d') ?? null;
@@ -83,14 +89,38 @@ export function Quill() {
       }
     };
 
-    const move = (event: PointerEvent) => {
-      point.x = event.clientX;
-      point.y = event.clientY;
-      lean += (Math.max(-16, Math.min(16, (event.clientX - last.x) * 0.55)) - lean) * 0.35;
+    let idle = 0;
+    const hide = () => quill.current?.classList.remove('is-live');
+
+    const place = (x: number, y: number) => {
+      point.x = x;
+      point.y = y;
+      lean += (Math.max(-16, Math.min(16, (x - last.x) * 0.55)) - lean) * 0.35;
       if (quill.current) {
         quill.current.style.transform = `translate3d(${point.x}px, ${point.y}px, 0) rotate(${lean - 8}deg)`;
+        quill.current.classList.add('is-live');
       }
-      draw(point.x, point.y);
+      draw(x, y);
+    };
+
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      place(event.clientX, event.clientY);
+    };
+
+    // Touch: the nib sits under the finger and stays where it lifts, then fades
+    // out on its own so it is never left floating over the page.
+    const touchMove = (event: TouchEvent) => {
+      const t = event.touches[0] ?? event.changedTouches[0];
+      if (!t) return;
+      place(t.clientX, t.clientY);
+      window.clearTimeout(idle);
+      idle = window.setTimeout(hide, 1600);
+    };
+
+    const touchEnd = () => {
+      window.clearTimeout(idle);
+      idle = window.setTimeout(hide, 1600);
     };
 
     const down = () => {
@@ -119,22 +149,30 @@ export function Quill() {
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down, { passive: true });
     window.addEventListener('pointerup', up, { passive: true });
+    window.addEventListener('touchstart', touchMove, { passive: true });
+    window.addEventListener('touchmove', touchMove, { passive: true });
+    window.addEventListener('touchend', touchEnd, { passive: true });
     window.addEventListener('resize', sizeCanvas);
     document.addEventListener('pointerover', over, true);
-    document.documentElement.classList.add('has-quill');
+    // Hiding the real cursor only makes sense where there is one.
+    if (fine) document.documentElement.classList.add('has-quill');
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(idle);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up);
+      window.removeEventListener('touchstart', touchMove);
+      window.removeEventListener('touchmove', touchMove);
+      window.removeEventListener('touchend', touchEnd);
       window.removeEventListener('resize', sizeCanvas);
       document.removeEventListener('pointerover', over, true);
       document.documentElement.classList.remove('has-quill');
     };
-  }, [fine, still]);
+  }, [fine, coarse, still]);
 
-  if (!fine || still) return null;
+  if ((!fine && !coarse) || still) return null;
 
   return (
     <>
