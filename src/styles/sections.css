@@ -900,6 +900,7 @@
 }
 
 .calendar-slot {
+  position: relative;
   display: grid;
   place-items: center;
   min-height: 34px;
@@ -909,6 +910,19 @@
   font-size: 9.5px;
   letter-spacing: 0.04em;
   opacity: 0.4;
+  transition: box-shadow 260ms var(--ease), filter 260ms var(--ease);
+}
+
+/* A chip in flight: lit in the accent, lifted off the paper. */
+.calendar-slot.is-lit {
+  z-index: 3;
+  box-shadow: 0 0 0 2px var(--accent-soft), 0 10px 20px rgba(228, 87, 46, 0.35);
+  filter: brightness(1.08);
+}
+
+/* A chip waiting its turn to land. */
+.calendar-slot.is-pending {
+  opacity: 0;
 }
 
 .calendar-slot.is-filled {

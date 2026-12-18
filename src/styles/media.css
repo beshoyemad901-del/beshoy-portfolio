@@ -1283,6 +1283,12 @@
     clip-path: none !important;
   }
 
+  /* The calendar week keeps its chips in place, unlit. */
+  .calendar-slot.is-lit {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
   /* The bulb rests lit rather than faint: the cycle would otherwise land on its
      dimmed frame once the global rule collapses it. */
   .hero-bulb-filament {
