@@ -76,11 +76,19 @@
 }
 
 .seq[data-on='on'] .seq-in {
-  animation: seq-write 460ms var(--ease-out) var(--s, 0ms) both;
+  animation:
+    seq-write 450ms var(--ease-out) var(--s, 0ms) both,
+    seq-tint 1430ms linear var(--s, 0ms) both;
 }
 
 .seq[data-on='on'] .seq-in--arrow {
-  animation-duration: 300ms;
+  animation: seq-write 780ms var(--ease-out) var(--s, 0ms) both;
+}
+
+.seq[data-on='on'] .seq-in--last {
+  animation:
+    seq-write 450ms var(--ease-out) var(--s, 0ms) both,
+    seq-tint 900ms linear var(--s, 0ms) both;
 }
 
 @keyframes seq-write {
@@ -89,6 +97,18 @@
   }
   to {
     clip-path: inset(-30% -6% -30% 0);
+  }
+}
+
+/* Accent while the word is being written and while its arrow draws, then back
+   to cream the moment the next word starts. */
+@keyframes seq-tint {
+  0%,
+  96% {
+    color: var(--accent-soft);
+  }
+  100% {
+    color: var(--cream);
   }
 }
 

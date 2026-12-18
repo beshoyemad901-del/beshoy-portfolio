@@ -4,20 +4,27 @@ import { method, type MethodStep } from '../content/site';
 import { reduced, Reveal } from '../lib/motion';
 
 /**
- * The five-step line, written out in order: a word wipes itself in, its arrow
- * draws in behind it, then the next word starts. It plays once when the heading
- * comes into view and holds the finished line. With reduced motion the whole
- * line is simply there.
+ * The five-step line, written out in order: a word writes itself in, its arrow
+ * draws in behind it, then the next word starts. The word being written carries
+ * the accent colour, so the eye follows one word at a time; the moment the next
+ * word starts, the one before it goes back to cream. It plays once when the
+ * heading comes into view and holds the finished line, all cream. With reduced
+ * motion the whole line is simply there.
  *
  * The words keep the same spans and spacing as the rest of the site's headings,
  * so the finished line is the plain headline it would otherwise be.
  */
 const STEPS = ['Brief', '→', 'Strategy', '→', 'Voice', '→', 'Calendar', '→', 'Post.'];
-const STEP_MS = 720;
-const WORD_MS = 400;
 
-const startOf = (index: number) =>
-  index % 2 === 0 ? (index / 2) * STEP_MS : ((index - 1) / 2) * STEP_MS + WORD_MS;
+const WORD_MS = 450;
+const HOLD_MS = 160;
+const ARROW_MS = 780;
+const GAP_MS = 40;
+const STEP_MS = WORD_MS + HOLD_MS + ARROW_MS + GAP_MS; // one word and its arrow
+const LAST_TINT_MS = 900; // the closing word goes back to cream without an arrow after it
+
+const wordAt = (word: number) => word * STEP_MS;
+const arrowAt = (word: number) => word * STEP_MS + WORD_MS + HOLD_MS;
 
 function SequenceHeadline({ id }: { id: string }) {
   const root = React.useRef<HTMLHeadingElement | null>(null);
@@ -46,19 +53,26 @@ function SequenceHeadline({ id }: { id: string }) {
     return () => io.disconnect();
   }, []);
 
+  const last = STEPS.length - 1;
+
   return (
     <h2 className="h2 seq" id={id} ref={root} data-on={on ? 'on' : 'off'}>
       <span className="split">
-        {STEPS.map((token, index) => (
-          <span className="split-w" key={`${token}-${index}`}>
-            <span
-              className={`seq-in${index % 2 === 1 ? ' seq-in--arrow' : ''}`}
-              style={{ ['--s' as string]: `${startOf(index)}ms` }}
-            >
-              {token}
+        {STEPS.map((token, index) => {
+          const arrow = index % 2 === 1;
+          const word = Math.floor(index / 2);
+          const start = arrow ? arrowAt(word) : wordAt(word);
+          const classes = ['seq-in'];
+          if (arrow) classes.push('seq-in--arrow');
+          if (index === last) classes.push('seq-in--last');
+          return (
+            <span className="split-w" key={`${token}-${index}`}>
+              <span className={classes.join(' ')} style={{ ['--s' as string]: `${start}ms` }}>
+                {token}
+              </span>
             </span>
-          </span>
-        ))}
+          );
+        })}
       </span>
     </h2>
   );
