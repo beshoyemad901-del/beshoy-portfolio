@@ -910,14 +910,17 @@
   font-size: 9.5px;
   letter-spacing: 0.04em;
   opacity: 0.4;
-  transition: box-shadow 260ms var(--ease), filter 260ms var(--ease);
+  transition: box-shadow 260ms var(--ease);
 }
 
-/* A chip in flight: lit in the accent, lifted off the paper. */
+/* A chip landing: a ring and a halo in the accent, which fade on their own.
+   The chip's own fill is never touched, so its orange or navy stays exact. */
 .calendar-slot.is-lit {
   z-index: 3;
-  box-shadow: 0 0 0 2px var(--accent-soft), 0 10px 20px rgba(228, 87, 46, 0.35);
-  filter: brightness(1.08);
+  box-shadow:
+    0 0 0 2px var(--accent-soft),
+    0 0 18px 2px rgba(240, 119, 79, 0.55),
+    0 10px 20px rgba(228, 87, 46, 0.35);
 }
 
 /* A chip waiting its turn to land. */
