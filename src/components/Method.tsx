@@ -74,12 +74,17 @@ export function Method() {
 
         <Reveal delay={60}>
           <h2 className="h2" id="method-title">
-            <SplitText text="Brief, voice, calendar, post." />
+            <SplitText text="Brief → Strategy → Voice → Calendar → Post." />
           </h2>
         </Reveal>
 
         <Reveal delay={100}>
-          <p className="lede">Four steps, in this order. Skip one and the post has to invent what it is missing.</p>
+          <p className="lede method-sub">Five steps. One clear process.</p>
+          <p className="body method-intro">
+            Start by understanding the brief. Build the strategy around it. Define the brand's voice, plan the
+            content, then bring it to life.
+          </p>
+          <p className="method-close">Skip a step, and content loses its direction.</p>
         </Reveal>
 
         <div className="method" key={run}>

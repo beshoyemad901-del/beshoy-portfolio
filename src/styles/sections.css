@@ -59,6 +59,29 @@
   margin-top: 8px;
 }
 
+.method-intro {
+  margin-bottom: 14px;
+}
+
+.method-sub {
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.method-close {
+  margin: 0 0 30px;
+  font-size: clamp(15px, 1.9vw, 17.5px);
+  line-height: 1.62;
+  color: var(--accent-soft);
+}
+
+.method-body {
+  margin: 0 0 14px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  opacity: 0.66;
+}
+
 .method-cell {
   display: flex;
 }
