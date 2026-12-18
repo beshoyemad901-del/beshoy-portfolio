@@ -1269,12 +1269,18 @@
 
   .reveal,
   .split-in,
+  .seq-in,
   .hero-letter,
   .hero-bubble,
   .hero-field-word {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  /* The five-step line rests fully written rather than waiting on a wipe. */
+  .seq-in {
+    clip-path: none !important;
   }
 
   /* The bulb rests lit rather than faint: the cycle would otherwise land on its

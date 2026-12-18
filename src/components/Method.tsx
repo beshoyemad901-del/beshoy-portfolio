@@ -1,7 +1,68 @@
 import * as React from 'react';
 import { designs } from '../content/designs';
 import { method, type MethodStep } from '../content/site';
-import { Reveal, SplitText } from '../lib/motion';
+import { reduced, Reveal } from '../lib/motion';
+
+/**
+ * The five-step line, written out in order: a word wipes itself in, its arrow
+ * draws in behind it, then the next word starts. It plays once when the heading
+ * comes into view and holds the finished line. With reduced motion the whole
+ * line is simply there.
+ *
+ * The words keep the same spans and spacing as the rest of the site's headings,
+ * so the finished line is the plain headline it would otherwise be.
+ */
+const STEPS = ['Brief', '→', 'Strategy', '→', 'Voice', '→', 'Calendar', '→', 'Post.'];
+const STEP_MS = 720;
+const WORD_MS = 400;
+
+const startOf = (index: number) =>
+  index % 2 === 0 ? (index / 2) * STEP_MS : ((index - 1) / 2) * STEP_MS + WORD_MS;
+
+function SequenceHeadline({ id }: { id: string }) {
+  const root = React.useRef<HTMLHeadingElement | null>(null);
+  const [on, setOn] = React.useState(() => reduced());
+
+  React.useEffect(() => {
+    if (reduced()) {
+      setOn(true);
+      return;
+    }
+    const node = root.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setOn(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setOn(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <h2 className="h2 seq" id={id} ref={root} data-on={on ? 'on' : 'off'}>
+      <span className="split">
+        {STEPS.map((token, index) => (
+          <span className="split-w" key={`${token}-${index}`}>
+            <span
+              className={`seq-in${index % 2 === 1 ? ' seq-in--arrow' : ''}`}
+              style={{ ['--s' as string]: `${startOf(index)}ms` }}
+            >
+              {token}
+            </span>
+          </span>
+        ))}
+      </span>
+    </h2>
+  );
+}
 
 /** The little mock-up inside each card: a brief, a voice sheet, a calendar, a post. */
 function MethodVisual({ kind }: { kind: MethodStep['visual'] }) {
@@ -73,9 +134,7 @@ export function Method() {
         </Reveal>
 
         <Reveal delay={60}>
-          <h2 className="h2" id="method-title">
-            <SplitText text="Brief → Strategy → Voice → Calendar → Post." />
-          </h2>
+          <SequenceHeadline id="method-title" />
         </Reveal>
 
         <Reveal delay={100}>

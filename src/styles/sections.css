@@ -68,6 +68,30 @@
   opacity: 0.6;
 }
 
+/* The five-step line, written out word by word. */
+.seq-in {
+  display: inline-block;
+  clip-path: inset(-30% 100% -30% 0);
+  will-change: clip-path;
+}
+
+.seq[data-on='on'] .seq-in {
+  animation: seq-write 460ms var(--ease-out) var(--s, 0ms) both;
+}
+
+.seq[data-on='on'] .seq-in--arrow {
+  animation-duration: 300ms;
+}
+
+@keyframes seq-write {
+  from {
+    clip-path: inset(-30% 100% -30% 0);
+  }
+  to {
+    clip-path: inset(-30% -6% -30% 0);
+  }
+}
+
 .method-close {
   margin: 0 0 30px;
   font-size: clamp(15px, 1.9vw, 17.5px);
