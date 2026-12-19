@@ -44,7 +44,7 @@ export function Brands() {
 
         <Reveal delay={60}>
           <h2 className="h2" id="brands-title">
-            <SplitText text="Twenty five and counting." />
+            <SplitText text="Brands I've worked with." />
           </h2>
         </Reveal>
       </div>
