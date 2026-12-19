@@ -107,4 +107,7 @@ export const designs: Design[] = [
   { src: 'work/d61.jpg', alt: "Woman with a paper boat", brand: "Doaa Diaa", goal: "Coaching", format: "Post" },
   { src: 'work/d62.jpg', alt: "Child raising a hand", brand: "Doaa Diaa", goal: "Coaching", format: "Post" },
   { src: 'work/d63.jpg', alt: "Couple embracing under Arabic copy", brand: "Doaa Diaa", goal: "Coaching", format: "Post" },
+  { src: 'work/d107.jpg', alt: "Portrait with a dropper of golden serum beside the Glamilea Niacinamide bottle", brand: "Glamilea", goal: "Product ad", format: "Post" },
+  { src: 'work/d108.jpg', alt: "Glamilea soap bar and its black box on wet stones under the line PURIFY your skin naturally", brand: "Glamilea", goal: "Product ad", format: "Post" },
+  { src: 'work/d109.jpg', alt: "Close-up of a closed eye under the Glamilea Eyebrow Gel headline", brand: "Glamilea", goal: "Product ad", format: "Post" },
 ];

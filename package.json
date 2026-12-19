@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Beshoy Shalaby \u2014 content creator portfolio. React + TypeScript + Vite, no animation library.",
+  "description": "Beshoy Shalaby — content creator portfolio. React + TypeScript + Vite, no animation library.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -19,8 +19,9 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "gh-pages": "^6.1.1",
+    "puppeteer-core": "^26.3.0",
     "typescript": "^5.6.3",
-    "vite": "^5.4.11",
-    "gh-pages": "^6.1.1"
+    "vite": "^5.4.11"
   }
 }

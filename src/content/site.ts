@@ -19,9 +19,9 @@ export const contact = {
 };
 
 export const meta = {
-  siteTitle: 'Beshoy Shalaby — Content Marketer | Egypt & KSA',
+  siteTitle: 'Beshoy Shalaby — Content Marketer | Egypt, the US & KSA',
   description:
-    'Content strategy, copy, calendars and reels for brands in Egypt and Saudi Arabia. 25+ brands, in Arabic and English.',
+    'Content strategy, copy, calendars and reels for brands in Egypt, the US and Saudi Arabia. 25+ brands, in Arabic and English.',
 };
 
 export const positioning =
@@ -31,14 +31,14 @@ export const positioning =
 export const stats: { value: number; suffix: string; label: string; decimals?: number }[] = [
   { value: 25, suffix: '+', label: 'Brands worked with' },
   { value: 4, suffix: 'yrs', label: 'In content marketing' },
-  { value: 2, suffix: '', label: 'Markets, Egypt and Saudi Arabia' },
+  { value: 3, suffix: '', label: 'Markets, Egypt, the US and Saudi Arabia' },
 ];
 
 export const cycleWords = ['Calendars', 'Strategy', 'Scripts', 'Media production', 'Creative direction', 'Campaign'];
 
 export const facts = [
   { label: 'Based in', value: 'Cairo, Egypt' },
-  { label: 'Markets', value: 'Egypt, Saudi Arabia, and US market work' },
+  { label: 'Markets', value: 'Egypt, the US and Saudi Arabia' },
   { label: 'Experience', value: '4 years in content marketing' },
   { label: 'Brands worked with', value: '25+' },
   { label: 'Works in', value: 'Arabic and English' },
@@ -473,6 +473,7 @@ export const logos: { name: string; src: string }[] = [
   { name: 'Lord Alsbtyia', src: 'logos/lord.png' },
   { name: 'Gear', src: 'logos/gear.png' },
   { name: 'Celune', src: 'logos/celune.png' },
+  { name: 'Glamilea', src: 'logos/glamilea.png' },
 ];
 
 export type Certification = {

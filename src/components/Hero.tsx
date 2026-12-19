@@ -147,7 +147,7 @@ export function Hero() {
             <span className="eyebrow-dash" />
             <span>Content Marketer</span>
           </p>
-          <p className="hero-where">Cairo · Egypt &amp; KSA</p>
+          <p className="hero-where">Cairo · Egypt, US &amp; KSA</p>
         </div>
 
         <h1 className="hero-name" id="hero-name">
@@ -178,7 +178,7 @@ export function Hero() {
         </p>
 
         <p className="hero-lede">
-          4 years of experience across Egypt and the Gulf, working with 25+ brands from the first idea to final execution.
+          4 years of experience across Egypt, the US and Saudi Arabia, working with 25+ brands from the first idea to final execution.
         </p>
 
         <div className="hero-actions">

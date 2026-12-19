@@ -5,8 +5,8 @@ codebase: React + TypeScript + Vite, plain CSS, and no animation library. Every 
 written against the browser's own APIs (IntersectionObserver, requestAnimationFrame,
 pointer events, CSS keyframes), so there is nothing to learn or keep in step when you edit it.
 
-The content is his: 92 design pieces, 9 videos, 7 writing samples, 4 case studies,
-17 brand logos and 8 certifications. The look is his too: deep navy, warm cream,
+The content is his: 95 design pieces, 9 videos, 7 writing samples, 4 case studies,
+18 brand logos and 8 certifications. The look is his too: deep navy, warm cream,
 burnt orange, an editorial serif for headlines.
 
 ---

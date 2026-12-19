@@ -107,7 +107,7 @@ export function Opening() {
             ))}
           </p>
           <p className="opening-role">Content Marketer</p>
-          <p className="opening-where">Cairo · Egypt &amp; KSA</p>
+          <p className="opening-where">Cairo · Egypt, US &amp; KSA</p>
         </div>
 
         <p className="opening-standby">Please stand by</p>
